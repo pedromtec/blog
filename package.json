@@ -16,7 +16,7 @@
     "vitest": "^4.0.16"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "pnpm": {
     "onlyBuiltDependencies": ["esbuild", "lightningcss"]
