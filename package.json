@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "pnpm --filter @blog/web dev",
     "build": "pnpm --filter @blog/web build",
+    "storybook": "pnpm --filter @blog/ui storybook",
     "lint": "oxlint .",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run"

@@ -3,6 +3,7 @@
   "ignorePatterns": [
     "**/dist/**",
     "**/node_modules/**",
-    "**/routeTree.gen.ts"
+    "**/routeTree.gen.ts",
+    "**/storybook-static/**"
   ]
 }

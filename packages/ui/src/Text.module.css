@@ -1,0 +1,41 @@
+.text {
+  margin: 0;
+  max-width: var(--measure, 65ch);
+}
+
+.sm {
+  font-size: var(--font-size-sm, 0.95rem);
+  line-height: 1.5;
+  font-family: var(--font-body, Georgia, serif);
+}
+
+.md {
+  font-size: var(--font-size-md, 1.125rem);
+  line-height: 1.65;
+  font-family: var(--font-body, Georgia, serif);
+}
+
+.lg {
+  font-size: var(--font-size-lg, 1.35rem);
+  line-height: 1.5;
+  font-family: var(--font-body, Georgia, serif);
+}
+
+.xl {
+  font-size: var(--font-size-xl, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-family: var(--font-ui, system-ui, sans-serif);
+}
+
+.default {
+  color: var(--color-text, inherit);
+}
+
+.muted {
+  color: var(--color-text-muted, inherit);
+}
+
+.accent {
+  color: var(--color-accent, inherit);
+}
