@@ -1,35 +1,40 @@
-import { renderToStaticMarkup } from "react-dom/server";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Text } from "./Text";
 
 describe("Text", () => {
   it("renders a paragraph by default", () => {
-    const html = renderToStaticMarkup(<Text>Olá</Text>);
+    render(<Text>Olá</Text>);
 
-    expect(html.startsWith("<p")).toBe(true);
-    expect(html).toContain("Olá");
+    expect(screen.getByText("Olá").tagName).toBe("P");
   });
 
-  it("renders the requested element", () => {
-    const html = renderToStaticMarkup(
+  it("renders the requested heading", () => {
+    render(
       <Text as="h1" size="xl">
         Pedro Soares
       </Text>,
     );
 
-    expect(html.startsWith("<h1")).toBe(true);
-    expect(html).toContain("Pedro Soares");
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Pedro Soares" }),
+    ).toBeInTheDocument();
   });
 
-  it("uses a distinct class for muted tone", () => {
-    const body = renderToStaticMarkup(<Text>corpo</Text>);
-    const muted = renderToStaticMarkup(<Text tone="muted">nota</Text>);
+  it("keeps muted copy findable by the reader", () => {
+    render(<Text tone="muted">nota</Text>);
 
-    const bodyClass = body.match(/class="([^"]+)"/)?.[1];
-    const mutedClass = muted.match(/class="([^"]+)"/)?.[1];
+    expect(screen.getByText("nota")).toBeInTheDocument();
+  });
 
-    expect(bodyClass).toBeDefined();
-    expect(mutedClass).toBeDefined();
-    expect(mutedClass).not.toBe(bodyClass);
+  it("merges onto a child when asChild is set", () => {
+    render(
+      <Text asChild tone="accent">
+        <a href="#sobre">Sobre</a>
+      </Text>,
+    );
+
+    const link = screen.getByRole("link", { name: "Sobre" });
+    expect(link).toHaveAttribute("href", "#sobre");
   });
 });

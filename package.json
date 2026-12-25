@@ -12,6 +12,11 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "jsdom": "^31.3.0",
     "oxlint": "^1.36.0",
     "typescript": "^6.0.2",
     "vitest": "^4.0.16"
@@ -20,6 +25,9 @@
     "node": ">=26"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "lightningcss"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "lightningcss"
+    ]
   }
 }

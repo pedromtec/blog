@@ -42,3 +42,11 @@ export const Dark: Story = {
     theme: "dark",
   },
 };
+
+export const AsChild: Story = {
+  args: {
+    asChild: true,
+    tone: "accent",
+    children: <a href="#sobre">Sobre o blog</a>,
+  },
+};

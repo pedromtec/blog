@@ -6,7 +6,8 @@ The product is Pedro Soares' blog. Learning the stack is also a requirement. Do 
 
 - Public app: TanStack Start (React), static prerender, Cloudflare Pages
 - Styling: CSS Modules until the plan changes; tokens live in the design system
-- Reusable UI: design system package (`packages/ui`) + Storybook; Storybook deploys to GitHub Pages
+- Reusable UI: design system package (`packages/ui`) on Radix Primitives (`radix-ui`), styled with CSS Modules; Storybook is the catalog and deploys to GitHub Pages
+- UI tests: Vitest + React Testing Library (jsdom)
 - Content: `listPublishedPosts` / `getPost` / etc. Routes do not talk to the filesystem or a database
 - No `/admin`, auth, Query on public pages, or server functions in the MVP
 
