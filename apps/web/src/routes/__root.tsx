@@ -3,8 +3,7 @@ import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { Link, SkipLink, Text } from "@blog/ui";
 import { SiteFooter } from "#/components/SiteFooter";
 import { SiteHeader } from "#/components/SiteHeader";
-import { absoluteUrl } from "@blog/content";
-import { siteDescription, siteName, siteUrl } from "#/lib/site";
+import { siteDescription, siteName } from "#/lib/site";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -38,7 +37,7 @@ export const Route = createRootRoute({
         rel: "alternate",
         type: "application/rss+xml",
         title: siteName,
-        href: absoluteUrl(siteUrl, "/rss.xml"),
+        href: "/rss.xml",
       },
     ],
   }),

@@ -21,7 +21,7 @@ describe("SiteHeader", () => {
     );
     expect(screen.getByRole("link", { name: "RSS" })).toHaveAttribute(
       "href",
-      "https://pedrosoares.dev/rss.xml",
+      "/rss.xml",
     );
   });
 });
@@ -32,7 +32,7 @@ describe("SiteFooter", () => {
 
     expect(screen.getByRole("link", { name: "RSS" })).toHaveAttribute(
       "href",
-      "https://pedrosoares.dev/rss.xml",
+      "/rss.xml",
     );
     expect(screen.getByRole("link", { name: "YouTube" })).toHaveAttribute(
       "href",

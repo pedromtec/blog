@@ -1,6 +1,5 @@
-import { absoluteUrl } from "@blog/content";
 import { Link } from "@blog/ui";
-import { siteUrl, youtubeUrl } from "#/lib/site";
+import { youtubeUrl } from "#/lib/site";
 import styles from "./SiteHeader.module.css";
 
 export function SiteHeader() {
@@ -15,7 +14,9 @@ export function SiteHeader() {
         <Link href={youtubeUrl} rel="me">
           YouTube
         </Link>
-        <Link href={absoluteUrl(siteUrl, "/rss.xml")}>RSS</Link>
+        <Link href="/rss.xml" type="application/rss+xml">
+          RSS
+        </Link>
       </nav>
     </header>
   );
