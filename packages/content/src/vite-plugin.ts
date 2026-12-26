@@ -65,15 +65,18 @@ function writeFeedFiles(directory: string, site: FeedSite, extraSitemapPaths: re
 
 export function blogContentPlugin(options: BlogContentPluginOptions = {}) {
   let root = ".";
+  let command: "build" | "serve" = "serve";
   const extraSitemapPaths = options.extraSitemapPaths ?? ["/", "/about"];
 
   return {
     name: "blog-published-posts",
-    configResolved(config: { root: string }) {
+    enforce: "pre" as const,
+    configResolved(config: { root: string; command: "build" | "serve" }) {
       root = config.root;
+      command = config.command;
     },
     buildStart() {
-      if (!options.site) {
+      if (!options.site || command !== "build") {
         return;
       }
 
@@ -87,8 +90,12 @@ export function blogContentPlugin(options: BlogContentPluginOptions = {}) {
 
       server.middlewares.use((request, response, next) => {
         const path = request.url?.split("?")[0];
-        const feeds = feedDocuments(site, extraSitemapPaths);
+        if (path !== "/rss.xml" && path !== "/sitemap.xml") {
+          next();
+          return;
+        }
 
+        const feeds = feedDocuments(site, extraSitemapPaths);
         if (path === "/rss.xml") {
           response.setHeader(
             "Content-Type",
@@ -98,13 +105,8 @@ export function blogContentPlugin(options: BlogContentPluginOptions = {}) {
           return;
         }
 
-        if (path === "/sitemap.xml") {
-          response.setHeader("Content-Type", "application/xml; charset=utf-8");
-          response.end(feeds.sitemap);
-          return;
-        }
-
-        next();
+        response.setHeader("Content-Type", "application/xml; charset=utf-8");
+        response.end(feeds.sitemap);
       });
     },
     generateBundle(this: {
