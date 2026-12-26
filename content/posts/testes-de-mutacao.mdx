@@ -10,4 +10,25 @@ draft: false
 
 Cobertura alta pode significar só que o teste passou pelo arquivo. Mutação altera o código de propósito: se o teste continua verde, ele não estava protegendo o comportamento, só visitando a linha.
 
-No MVP deste blog, Stryker entra no módulo de conteúdo e no design system. O limiar é um quality gate, não um relatório para depois.
+:::note
+Mutação não substitui o teste que você já escreveu; ela pergunta se aquele teste realmente falha.
+:::
+
+No MVP deste blog, Stryker entra no módulo de conteúdo e no design system. O limiar proposto é $80\%$ nos arquivos incluídos — um quality gate, não um relatório para depois.[^1]
+
+```ts
+export function score(killed: number, total: number) {
+  return total === 0 ? 1 : killed / total;
+}
+```
+
+Fluxo dos quality gates no pull request.
+
+```mermaid
+flowchart LR
+  lint[Oxlint] --> types[tsc]
+  types --> tests[Vitest]
+  tests --> mutate[Stryker]
+```
+
+[^1]: Transcrição completa de vídeo fica fora do MVP; o texto do post continua sendo o equivalente acessível.

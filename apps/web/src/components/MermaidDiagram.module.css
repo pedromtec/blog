@@ -1,0 +1,17 @@
+.diagram {
+  overflow-x: auto;
+}
+
+.diagram :global(svg) {
+  max-width: 100%;
+  height: auto;
+}
+
+.fallback {
+  margin: 0;
+  padding: var(--space-md, 1rem);
+  overflow-x: auto;
+  border: 1px solid var(--color-border, currentColor);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--font-size-sm, 0.95rem);
+}

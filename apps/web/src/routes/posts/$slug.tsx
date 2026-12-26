@@ -1,6 +1,9 @@
-import { Link, PostTypeLabel, Prose, Text } from "@blog/ui";
+import { Link, PostTypeLabel, Text } from "@blog/ui";
 import { createFileRoute } from "@tanstack/react-router";
+import { createElement } from "react";
+import { MdxContent } from "#/components/MdxContent";
 import { formatDate } from "#/lib/formatDate";
+import { getPostContent } from "#/lib/postContent";
 import { loadPublishedPost } from "#/lib/publicContent";
 import styles from "./slug.module.css";
 
@@ -23,6 +26,7 @@ export const Route = createFileRoute("/posts/$slug")({
 
 function PostPage() {
   const { post } = Route.useLoaderData();
+  const Content = getPostContent(post.slug);
 
   return (
     <>
@@ -45,7 +49,7 @@ function PostPage() {
           ))}
         </ul>
       ) : null}
-      <Prose>{post.body}</Prose>
+      {Content ? <MdxContent>{createElement(Content)}</MdxContent> : null}
     </>
   );
 }

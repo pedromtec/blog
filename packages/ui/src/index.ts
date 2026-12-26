@@ -1,4 +1,8 @@
 export const packageName = "@blog/ui";
+export { Callout, calloutLabels } from "./Callout";
+export type { CalloutKind, CalloutProps } from "./Callout";
+export { CodeBlock } from "./CodeBlock";
+export type { CodeBlockProps } from "./CodeBlock";
 export { Link } from "./Link";
 export type { LinkProps } from "./Link";
 export { PostTypeLabel, postTypeLabels } from "./PostTypeLabel";
