@@ -1,0 +1,89 @@
+import { ContentError } from "./parse";
+import type { ContentCatalog, Post, SeriesNavigation } from "./types";
+
+function compareNewestFirst(a: Post, b: Post): number {
+  const byDate = b.date.localeCompare(a.date);
+  if (byDate !== 0) {
+    return byDate;
+  }
+  return a.slug.localeCompare(b.slug);
+}
+
+function compareOldestFirst(a: Post, b: Post): number {
+  const byDate = a.date.localeCompare(b.date);
+  if (byDate !== 0) {
+    return byDate;
+  }
+  return a.slug.localeCompare(b.slug);
+}
+
+function neighbor(post: Post): { slug: string; title: string } {
+  return { slug: post.slug, title: post.title };
+}
+
+export function createCatalog(posts: readonly Post[]): ContentCatalog {
+  const bySlug = new Map<string, Post>();
+
+  for (const post of posts) {
+    if (bySlug.has(post.slug)) {
+      throw new ContentError(`Duplicate slug "${post.slug}"`, post.slug);
+    }
+    bySlug.set(post.slug, post);
+  }
+
+  const published = (): Post[] =>
+    [...bySlug.values()]
+      .filter((post) => !post.draft)
+      .sort(compareNewestFirst);
+
+  return {
+    listPublishedPosts: () => published(),
+
+    getPost: (slug) => {
+      const post = bySlug.get(slug);
+      if (!post || post.draft) {
+        return undefined;
+      }
+      return post;
+    },
+
+    listPostsByTag: (tag) =>
+      published().filter((post) => post.tags.includes(tag)),
+
+    getSeriesNavigation: (slug) => {
+      const post = bySlug.get(slug);
+      if (!post || post.draft || post.series === undefined) {
+        return undefined;
+      }
+
+      const seriesPosts = [...bySlug.values()]
+        .filter(
+          (candidate) =>
+            !candidate.draft && candidate.series === post.series,
+        )
+        .sort(compareOldestFirst);
+
+      const index = seriesPosts.findIndex(
+        (candidate) => candidate.slug === slug,
+      );
+      const previousPost = index > 0 ? seriesPosts[index - 1] : undefined;
+      const nextPost =
+        index >= 0 && index < seriesPosts.length - 1
+          ? seriesPosts[index + 1]
+          : undefined;
+
+      const navigation: SeriesNavigation = {
+        series: post.series,
+        posts: seriesPosts.map((entry) => ({
+          slug: entry.slug,
+          title: entry.title,
+          date: entry.date,
+        })),
+        previous: previousPost ? neighbor(previousPost) : null,
+        next: nextPost ? neighbor(nextPost) : null,
+      };
+
+      return navigation;
+    },
+  };
+}

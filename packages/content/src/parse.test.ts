@@ -1,0 +1,133 @@
+import { describe, expect, it } from "vitest";
+import { ContentError, parsePost } from "./parse";
+
+function source(frontmatter: string, body = "O texto vale sem o vídeo."): string {
+  return `---\n${frontmatter}\n---\n\n${body}\n`;
+}
+
+const validArticle = `title: "Aula didática sobre Big O"
+description: "Por que a notação existe."
+date: "2026-12-21"
+type: artigo
+tags:
+  - algoritmos
+draft: false`;
+
+describe("parsePost", () => {
+  it("parses frontmatter and keeps the raw body", () => {
+    const post = parsePost(source(validArticle, "Corpo em Markdown."), "aula-big-o");
+
+    expect(post).toMatchObject({
+      slug: "aula-big-o",
+      title: "Aula didática sobre Big O",
+      description: "Por que a notação existe.",
+      date: "2026-12-21",
+      type: "artigo",
+      tags: ["algoritmos"],
+      draft: false,
+      body: "Corpo em Markdown.",
+    });
+    expect(post.series).toBeUndefined();
+    expect(post.youtube).toBeUndefined();
+  });
+
+  it("defaults tags to an empty list and draft to false", () => {
+    const post = parsePost(
+      source(`title: "Nota curta"
+description: "Uma errata."
+date: "2026-12-20"
+type: nota`),
+      "errata",
+    );
+
+    expect(post.tags).toEqual([]);
+    expect(post.draft).toBe(false);
+  });
+
+  it("accepts a video post with a YouTube id", () => {
+    const post = parsePost(
+      source(`title: "Aula didática sobre Big O"
+description: "Como ler um gráfico de crescimento."
+date: "2026-12-21"
+type: video
+tags:
+  - complexidade
+series: fundamentos-algoritmos
+youtube: "xxxxxxxxxxx"`),
+      "aula-big-o",
+    );
+
+    expect(post.type).toBe("video");
+    expect(post.youtube).toBe("xxxxxxxxxxx");
+    expect(post.series).toBe("fundamentos-algoritmos");
+  });
+
+  it("rejects a video post without a YouTube id", () => {
+    expect(() =>
+      parsePost(
+        source(`title: "Vídeo sem id"
+description: "Falta o campo youtube."
+date: "2026-12-21"
+type: video`),
+        "video-sem-id",
+      ),
+    ).toThrow(ContentError);
+    expect(() =>
+      parsePost(
+        source(`title: "Vídeo sem id"
+description: "Falta o campo youtube."
+date: "2026-12-21"
+type: video`),
+        "video-sem-id",
+      ),
+    ).toThrow(/youtube id/);
+  });
+
+  it("rejects a YouTube URL or iframe instead of an id", () => {
+    expect(() =>
+      parsePost(
+        source(`title: "Vídeo"
+description: "URL no lugar do id."
+date: "2026-12-21"
+type: video
+youtube: "https://youtu.be/xxxxxxxxxxx"`),
+        "video-url",
+      ),
+    ).toThrow(/YouTube video id/);
+
+    expect(() =>
+      parsePost(
+        source(`title: "Vídeo"
+description: "iframe no lugar do id."
+date: "2026-12-21"
+type: video
+youtube: "<iframe src='https://youtube.com/embed/xxxxxxxxxxx'>"`),
+        "video-iframe",
+      ),
+    ).toThrow(/YouTube video id/);
+  });
+
+  it("rejects an invalid slug taken from the filename", () => {
+    expect(() => parsePost(source(validArticle), "Aula Big O")).toThrow(
+      /Invalid slug/,
+    );
+  });
+
+  it("rejects a file without frontmatter", () => {
+    expect(() => parsePost("# Só um título\n", "sem-frontmatter")).toThrow(
+      /missing YAML frontmatter/,
+    );
+  });
+
+  it("rejects an invalid date", () => {
+    expect(() =>
+      parsePost(
+        source(`title: "Data errada"
+description: "Não é ISO."
+date: "21-12-2026"
+type: nota`),
+        "data-errada",
+      ),
+    ).toThrow(ContentError);
+  });
+});
