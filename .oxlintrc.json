@@ -1,7 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["unicorn", "typescript", "oxc", "vitest"],
+  "plugins": ["unicorn", "typescript", "oxc", "react", "vitest"],
   "jsPlugins": ["eslint-plugin-testing-library"],
+  "settings": {
+    "react": {
+      "version": "19.2.0"
+    }
+  },
   "ignorePatterns": [
     "**/dist/**",
     "**/node_modules/**",
