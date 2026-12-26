@@ -34,7 +34,7 @@ export function createCatalog(posts: readonly Post[]): ContentCatalog {
   const published = (): Post[] =>
     [...bySlug.values()]
       .filter((post) => !post.draft)
-      .sort(compareNewestFirst);
+      .toSorted(compareNewestFirst);
 
   return {
     listPublishedPosts: () => published(),
@@ -61,7 +61,7 @@ export function createCatalog(posts: readonly Post[]): ContentCatalog {
           (candidate) =>
             !candidate.draft && candidate.series === post.series,
         )
-        .sort(compareOldestFirst);
+        .toSorted(compareOldestFirst);
 
       const index = seriesPosts.findIndex(
         (candidate) => candidate.slug === slug,
