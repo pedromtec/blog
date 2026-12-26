@@ -8,6 +8,7 @@ const pages = loadPrerenderParams();
 const problems = findPrerenderProblems({
   clientDir,
   requiredPaths: ["/", "/about", ...pages.map((page) => page.path)],
+  requiredAssets: ["rss.xml", "sitemap.xml"],
   forbiddenFileNameIncludes: ["rascunho-privado"],
   contains: [
     {
@@ -16,15 +17,26 @@ const problems = findPrerenderProblems({
         "Pedro Soares",
         "Complexidade na prática",
         "Aula didática sobre Big O",
+        'rel="canonical"',
+        "https://pedrosoares.dev/",
+        "application/rss+xml",
       ],
     },
     {
       path: "/about",
-      snippets: ["Sobre"],
+      snippets: ["Sobre", "https://pedrosoares.dev/about"],
     },
     {
       path: "/posts/complexidade-na-pratica",
-      snippets: ["Complexidade na prática", "apontar o loop no código"],
+      snippets: [
+        "Complexidade na prática",
+        "apontar o loop no código",
+        "Nesta série",
+        "Anterior: Aula didática sobre Big O",
+        "og:type",
+        "article",
+        "https://pedrosoares.dev/posts/complexidade-na-pratica",
+      ],
     },
     {
       path: "/posts/aula-big-o",
@@ -33,6 +45,8 @@ const problems = findPrerenderProblems({
         "A notação Big O descreve",
         "youtube-nocookie.com/embed/xxxxxxxxxxx",
         "Player do YouTube",
+        "Nesta série",
+        "Próximo: Complexidade na prática",
       ],
     },
     {
@@ -48,6 +62,39 @@ const problems = findPrerenderProblems({
     {
       path: "/",
       snippets: ["apontar o loop no código"],
+    },
+    {
+      path: "/posts/testes-de-mutacao",
+      snippets: ["Nesta série"],
+    },
+  ],
+  assetContains: [
+    {
+      file: "rss.xml",
+      snippets: [
+        "Aula didática sobre Big O",
+        "https://pedrosoares.dev/posts/aula-big-o",
+        "Por que a notação existe e como ler um gráfico de crescimento.",
+      ],
+    },
+    {
+      file: "sitemap.xml",
+      snippets: [
+        "https://pedrosoares.dev/",
+        "https://pedrosoares.dev/about",
+        "https://pedrosoares.dev/posts/aula-big-o",
+        "https://pedrosoares.dev/tags/algoritmos",
+      ],
+    },
+  ],
+  assetForbids: [
+    {
+      file: "rss.xml",
+      snippets: ["rascunho-privado"],
+    },
+    {
+      file: "sitemap.xml",
+      snippets: ["rascunho-privado"],
     },
   ],
 });

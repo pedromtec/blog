@@ -1,4 +1,9 @@
-import { getPost, listPostsByTag, listPublishedPosts } from "@blog/content";
+import {
+  getPost,
+  getSeriesNavigation,
+  listPostsByTag,
+  listPublishedPosts,
+} from "@blog/content";
 import { notFound } from "@tanstack/react-router";
 
 export function loadPublishedFeed() {
@@ -11,7 +16,7 @@ export function loadPublishedPost(slug: string) {
     throw notFound();
   }
 
-  return { post };
+  return { post, series: getSeriesNavigation(slug) };
 }
 
 export function loadPublishedTag(tag: string) {

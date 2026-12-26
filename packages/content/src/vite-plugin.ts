@@ -1,5 +1,16 @@
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { defaultPostsDirectory, loadPostsFromDirectory } from "./files.ts";
+import {
+  contentSitemapEntries,
+  rssXml,
+  sitemapXml,
+  type FeedSite,
+} from "./feeds.ts";
+import {
+  defaultPostsDirectory,
+  loadCatalogFromDirectory,
+  loadPostsFromDirectory,
+} from "./files.ts";
 
 export const publishedPostsVirtualId = "virtual:blog-published-posts";
 export const publishedMdxVirtualId = "virtual:blog-published-mdx";
@@ -7,9 +18,114 @@ export const publishedMdxVirtualId = "virtual:blog-published-mdx";
 const resolvedPostsId = `\0${publishedPostsVirtualId}`;
 const resolvedMdxId = `\0${publishedMdxVirtualId}`;
 
-export function blogContentPlugin() {
+export type BlogContentPluginOptions = {
+  site?: FeedSite;
+  extraSitemapPaths?: readonly string[];
+};
+
+type MiddlewareServer = {
+  middlewares: {
+    use: (
+      handler: (
+        request: { url?: string },
+        response: {
+          setHeader: (name: string, value: string) => void;
+          end: (body: string) => void;
+        },
+        next: () => void,
+      ) => void,
+    ) => void;
+  };
+};
+
+function publishedPosts() {
+  return loadCatalogFromDirectory(defaultPostsDirectory()).listPublishedPosts();
+}
+
+function feedDocuments(site: FeedSite, extraSitemapPaths: readonly string[]) {
+  const posts = publishedPosts();
+  return {
+    rss: rssXml(posts, site),
+    sitemap: sitemapXml(
+      [
+        ...extraSitemapPaths.map((path) => ({ path })),
+        ...contentSitemapEntries(posts),
+      ],
+      site.siteUrl,
+    ),
+  };
+}
+
+function writeFeedFiles(directory: string, site: FeedSite, extraSitemapPaths: readonly string[]) {
+  const feeds = feedDocuments(site, extraSitemapPaths);
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(join(directory, "rss.xml"), feeds.rss);
+  writeFileSync(join(directory, "sitemap.xml"), feeds.sitemap);
+}
+
+export function blogContentPlugin(options: BlogContentPluginOptions = {}) {
+  let root = ".";
+  const extraSitemapPaths = options.extraSitemapPaths ?? ["/", "/about"];
+
   return {
     name: "blog-published-posts",
+    configResolved(config: { root: string }) {
+      root = config.root;
+    },
+    buildStart() {
+      if (!options.site) {
+        return;
+      }
+
+      writeFeedFiles(join(root, "public"), options.site, extraSitemapPaths);
+    },
+    configureServer(server: MiddlewareServer) {
+      const site = options.site;
+      if (!site) {
+        return;
+      }
+
+      server.middlewares.use((request, response, next) => {
+        const path = request.url?.split("?")[0];
+        const feeds = feedDocuments(site, extraSitemapPaths);
+
+        if (path === "/rss.xml") {
+          response.setHeader(
+            "Content-Type",
+            "application/rss+xml; charset=utf-8",
+          );
+          response.end(feeds.rss);
+          return;
+        }
+
+        if (path === "/sitemap.xml") {
+          response.setHeader("Content-Type", "application/xml; charset=utf-8");
+          response.end(feeds.sitemap);
+          return;
+        }
+
+        next();
+      });
+    },
+    generateBundle(this: {
+      emitFile: (file: {
+        type: "asset";
+        fileName: string;
+        source: string;
+      }) => void;
+    }) {
+      if (!options.site) {
+        return;
+      }
+
+      const feeds = feedDocuments(options.site, extraSitemapPaths);
+      this.emitFile({ type: "asset", fileName: "rss.xml", source: feeds.rss });
+      this.emitFile({
+        type: "asset",
+        fileName: "sitemap.xml",
+        source: feeds.sitemap,
+      });
+    },
     resolveId(id: string) {
       if (id === publishedPostsVirtualId) {
         return resolvedPostsId;

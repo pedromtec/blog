@@ -17,3 +17,5 @@ storybook-static
 todos.json
 reports
 .stryker-tmp
+apps/web/public/rss.xml
+apps/web/public/sitemap.xml

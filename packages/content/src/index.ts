@@ -6,6 +6,13 @@ export { createCatalog } from "./catalog";
 export { loadBundledPosts } from "./bundled";
 export { loadPostsFromSources } from "./sources";
 export { ContentError, parsePost } from "./parse";
+export {
+  absoluteUrl,
+  contentSitemapEntries,
+  rssXml,
+  sitemapXml,
+} from "./feeds";
+export type { FeedSite, SitemapEntry } from "./feeds";
 export { frontmatterSchema, postTypeSchema, postTypes } from "./schema";
 export type { PostType } from "./schema";
 export type {

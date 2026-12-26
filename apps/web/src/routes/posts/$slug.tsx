@@ -1,8 +1,9 @@
-import { Link, PostTypeLabel, Text, YouTube } from "@blog/ui";
+import { Link, PostTypeLabel, SeriesNav, Text, YouTube } from "@blog/ui";
 import { createFileRoute } from "@tanstack/react-router";
 import { createElement } from "react";
 import { MdxContent } from "#/components/MdxContent";
 import { formatDate } from "#/lib/formatDate";
+import { pageHead } from "#/lib/pageHead";
 import { getPostContent } from "#/lib/postContent";
 import { loadPublishedPost } from "#/lib/publicContent";
 import styles from "./slug.module.css";
@@ -14,18 +15,18 @@ export const Route = createFileRoute("/posts/$slug")({
       return {};
     }
 
-    return {
-      meta: [
-        { title: `${loaderData.post.title} · Pedro Soares` },
-        { name: "description", content: loaderData.post.description },
-      ],
-    };
+    return pageHead({
+      title: loaderData.post.title,
+      description: loaderData.post.description,
+      path: `/posts/${loaderData.post.slug}`,
+      type: "article",
+    });
   },
   component: PostPage,
 });
 
 function PostPage() {
-  const { post } = Route.useLoaderData();
+  const { post, series } = Route.useLoaderData();
   const Content = getPostContent(post.slug);
 
   return (
@@ -53,6 +54,14 @@ function PostPage() {
         </ul>
       ) : null}
       {Content ? <MdxContent>{createElement(Content)}</MdxContent> : null}
+      {series ? (
+        <SeriesNav
+          posts={series.posts}
+          previous={series.previous}
+          next={series.next}
+          currentSlug={post.slug}
+        />
+      ) : null}
     </>
   );
 }

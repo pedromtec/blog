@@ -1,0 +1,22 @@
+.nav {
+  display: grid;
+  gap: var(--space-sm, 0.5rem);
+  margin: var(--space-lg, 2rem) 0 0;
+  padding: var(--space-md, 1rem) 0 0;
+  border-top: 1px solid var(--color-border, currentColor);
+  font-family: var(--font-ui, system-ui, sans-serif);
+}
+
+.index {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--space-xs, 0.25rem);
+}
+
+.neighbors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md, 1rem);
+  margin: 0;
+}

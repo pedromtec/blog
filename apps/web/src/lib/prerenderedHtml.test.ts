@@ -45,10 +45,13 @@ describe("findPrerenderProblems", () => {
       "<h1>Complexidade na prática</h1><p>apontar o loop no código</p>",
     );
 
+    writeFileSync(join(clientDir, "rss.xml"), "<rss>aula-big-o</rss>");
+
     expect(
       findPrerenderProblems({
         clientDir,
         requiredPaths: ["/", "/posts/complexidade-na-pratica"],
+        requiredAssets: ["rss.xml"],
         forbiddenFileNameIncludes: ["rascunho-privado"],
         contains: [
           { path: "/", snippets: ["Pedro Soares"] },
@@ -58,6 +61,8 @@ describe("findPrerenderProblems", () => {
           },
         ],
         forbidsText: [{ path: "/", snippets: ["apontar o loop no código"] }],
+        assetContains: [{ file: "rss.xml", snippets: ["aula-big-o"] }],
+        assetForbids: [{ file: "rss.xml", snippets: ["rascunho-privado"] }],
       }),
     ).toEqual([]);
   });

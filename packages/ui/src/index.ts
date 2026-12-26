@@ -9,6 +9,8 @@ export { PostTypeLabel, postTypeLabels } from "./PostTypeLabel";
 export type { PostTypeLabelProps, PostTypeName } from "./PostTypeLabel";
 export { Prose } from "./Prose";
 export type { ProseProps } from "./Prose";
+export { SeriesNav } from "./SeriesNav";
+export type { SeriesNavItem, SeriesNavProps } from "./SeriesNav";
 export { SkipLink } from "./SkipLink";
 export type { SkipLinkProps } from "./SkipLink";
 export { Text } from "./Text";
