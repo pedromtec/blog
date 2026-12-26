@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, extname, join } from "node:path";
-import { createCatalog } from "./catalog";
-import { ContentError, parsePost } from "./parse";
+import { createCatalog } from "./catalog.ts";
+import { ContentError, parsePost } from "./parse.ts";
 import type { ContentCatalog, Post } from "./types";
 
 const MDX_EXTENSION = ".mdx";

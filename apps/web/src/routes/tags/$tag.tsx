@@ -1,16 +1,10 @@
 import { Text } from "@blog/ui";
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { listPostsByTag } from "@blog/content";
+import { createFileRoute } from "@tanstack/react-router";
 import { PostFeed } from "#/components/PostFeed";
+import { loadPublishedTag } from "#/lib/publicContent";
 
 export const Route = createFileRoute("/tags/$tag")({
-  loader: ({ params }) => {
-    const posts = listPostsByTag(params.tag);
-    if (posts.length === 0) {
-      throw notFound();
-    }
-    return { tag: params.tag, posts };
-  },
+  loader: ({ params }) => loadPublishedTag(params.tag),
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {};

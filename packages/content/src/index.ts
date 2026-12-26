@@ -11,6 +11,7 @@ export type { PostType } from "./schema";
 export type {
   ContentCatalog,
   Post,
+  PostSummary,
   SeriesNavigation,
   SeriesNeighbor,
 } from "./types";

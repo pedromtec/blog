@@ -1,5 +1,19 @@
-import { ContentError } from "./parse";
-import type { ContentCatalog, Post, SeriesNavigation } from "./types";
+import { ContentError } from "./parse.ts";
+import type { ContentCatalog, Post, PostSummary, SeriesNavigation } from "./types";
+
+function toSummary(post: Post): PostSummary {
+  return {
+    slug: post.slug,
+    title: post.title,
+    description: post.description,
+    date: post.date,
+    type: post.type,
+    tags: post.tags,
+    series: post.series,
+    youtube: post.youtube,
+    draft: post.draft,
+  };
+}
 
 function compareNewestFirst(a: Post, b: Post): number {
   const byDate = b.date.localeCompare(a.date);
@@ -37,7 +51,7 @@ export function createCatalog(posts: readonly Post[]): ContentCatalog {
       .toSorted(compareNewestFirst);
 
   return {
-    listPublishedPosts: () => published(),
+    listPublishedPosts: () => published().map(toSummary),
 
     getPost: (slug) => {
       const post = bySlug.get(slug);
@@ -48,7 +62,9 @@ export function createCatalog(posts: readonly Post[]): ContentCatalog {
     },
 
     listPostsByTag: (tag) =>
-      published().filter((post) => post.tags.includes(tag)),
+      published()
+        .filter((post) => post.tags.includes(tag))
+        .map(toSummary),
 
     getSeriesNavigation: (slug) => {
       const post = bySlug.get(slug);

@@ -10,7 +10,7 @@ export function SiteHeader() {
         Pedro Soares
       </Link>
       <nav className={styles.nav} aria-label="Principal">
-        <Link href="/">Home</Link>
+        <Link href="/">Início</Link>
         <Link href="/about">Sobre</Link>
         <Link href={youtubeUrl} rel="me">
           YouTube

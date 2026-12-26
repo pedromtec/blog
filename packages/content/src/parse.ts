@@ -1,6 +1,6 @@
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
-import { frontmatterSchema, slugSchema } from "./schema";
+import { frontmatterSchema, slugSchema } from "./schema.ts";
 import type { Post } from "./types";
 
 const FRONTMATTER =

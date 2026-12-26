@@ -1,10 +1,10 @@
 import { Link, PostTypeLabel, Text } from "@blog/ui";
-import type { Post } from "@blog/content";
+import type { PostSummary } from "@blog/content";
 import { formatDate } from "#/lib/formatDate";
 import styles from "./PostFeed.module.css";
 
 type PostFeedProps = {
-  posts: readonly Post[];
+  posts: readonly PostSummary[];
 };
 
 export function PostFeed({ posts }: PostFeedProps) {

@@ -1,10 +1,5 @@
-import { loadPostsFromSources } from "./sources";
-
-const postModules = import.meta.glob<string>(
-  "../../../content/posts/*.mdx",
-  { eager: true, query: "?raw", import: "default" },
-);
+import { bundledPosts } from "virtual:blog-published-posts";
 
 export function loadBundledPosts() {
-  return loadPostsFromSources(postModules);
+  return bundledPosts;
 }

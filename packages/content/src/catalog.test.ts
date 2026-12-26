@@ -106,6 +106,12 @@ describe("createCatalog", () => {
     expect(catalog.getPost("nao-existe")).toBeUndefined();
   });
 
+  it("omits the body from list endpoints", () => {
+    expect(catalog.listPublishedPosts()[0]).not.toHaveProperty("body");
+    expect(catalog.listPostsByTag("testes")[0]).not.toHaveProperty("body");
+    expect(catalog.getPost("aula-big-o")).toHaveProperty("body");
+  });
+
   it("filters published posts by tag", () => {
     expect(catalog.listPostsByTag("algoritmos").map((entry) => entry.slug)).toEqual(
       ["complexidade-na-pratica", "aula-big-o", "notas-de-aula"],

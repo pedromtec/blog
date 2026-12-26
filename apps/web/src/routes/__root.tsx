@@ -40,7 +40,7 @@ function NotFound() {
         Página não encontrada
       </Text>
       <Text>Esse endereço não existe.</Text>
-      <Link href="/">Voltar para a home</Link>
+      <Link href="/">Voltar para o início</Link>
     </>
   );
 }

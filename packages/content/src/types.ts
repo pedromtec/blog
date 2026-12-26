@@ -13,6 +13,8 @@ export type Post = {
   body: string;
 };
 
+export type PostSummary = Omit<Post, "body">;
+
 export type SeriesNeighbor = {
   slug: string;
   title: string;
@@ -26,8 +28,8 @@ export type SeriesNavigation = {
 };
 
 export type ContentCatalog = {
-  listPublishedPosts: () => Post[];
+  listPublishedPosts: () => PostSummary[];
   getPost: (slug: string) => Post | undefined;
-  listPostsByTag: (tag: string) => Post[];
+  listPostsByTag: (tag: string) => PostSummary[];
   getSeriesNavigation: (slug: string) => SeriesNavigation | undefined;
 };

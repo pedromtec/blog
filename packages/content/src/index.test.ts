@@ -4,6 +4,7 @@ import {
   getSeriesNavigation,
   listPostsByTag,
   listPublishedPosts,
+  loadBundledPosts,
   packageName,
 } from "./index";
 
@@ -22,6 +23,13 @@ describe("default catalog", () => {
     expect(slugs).toContain("testes-de-mutacao");
     expect(slugs).toContain("errata-big-o");
     expect(slugs).not.toContain("rascunho-privado");
+    expect(listPublishedPosts()[0]).not.toHaveProperty("body");
+  });
+
+  it("does not put the sample draft in the bundled catalog", () => {
+    expect(loadBundledPosts().map((post) => post.slug)).not.toContain(
+      "rascunho-privado",
+    );
   });
 
   it("returns a video post with a YouTube id", () => {

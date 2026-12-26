@@ -1,17 +1,11 @@
 import { Link, PostTypeLabel, Prose, Text } from "@blog/ui";
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { getPost } from "@blog/content";
+import { createFileRoute } from "@tanstack/react-router";
 import { formatDate } from "#/lib/formatDate";
+import { loadPublishedPost } from "#/lib/publicContent";
 import styles from "./slug.module.css";
 
 export const Route = createFileRoute("/posts/$slug")({
-  loader: ({ params }) => {
-    const post = getPost(params.slug);
-    if (!post) {
-      throw notFound();
-    }
-    return { post };
-  },
+  loader: ({ params }) => loadPublishedPost(params.slug),
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {};

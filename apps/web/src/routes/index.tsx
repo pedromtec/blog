@@ -1,10 +1,10 @@
 import { Text } from "@blog/ui";
 import { createFileRoute } from "@tanstack/react-router";
-import { listPublishedPosts } from "@blog/content";
 import { PostFeed } from "#/components/PostFeed";
+import { loadPublishedFeed } from "#/lib/publicContent";
 
 export const Route = createFileRoute("/")({
-  loader: () => ({ posts: listPublishedPosts() }),
+  loader: () => loadPublishedFeed(),
   component: Home,
 });
 

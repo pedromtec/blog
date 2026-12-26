@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { Post } from "@blog/content";
+import type { PostSummary } from "@blog/content";
 import { PostFeed } from "./PostFeed";
 
-const sample: Post = {
+const sample: PostSummary = {
   slug: "aula-big-o",
   title: "Aula didática sobre Big O",
   description: "Por que a notação existe.",
@@ -11,7 +11,6 @@ const sample: Post = {
   type: "video",
   tags: ["algoritmos"],
   draft: false,
-  body: "Corpo",
 };
 
 describe("PostFeed", () => {
