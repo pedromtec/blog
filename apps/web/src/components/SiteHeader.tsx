@@ -14,9 +14,6 @@ export function SiteHeader() {
         <Link href={youtubeUrl} rel="me">
           YouTube
         </Link>
-        <Link href="/rss.xml" type="application/rss+xml">
-          RSS
-        </Link>
       </nav>
     </header>
   );

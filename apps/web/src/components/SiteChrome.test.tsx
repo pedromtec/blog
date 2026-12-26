@@ -4,7 +4,7 @@ import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
 describe("SiteHeader", () => {
-  it("links the main sections including RSS", () => {
+  it("links the main sections", () => {
     render(<SiteHeader />);
 
     expect(screen.getByRole("link", { name: "Início" })).toHaveAttribute(
@@ -19,10 +19,7 @@ describe("SiteHeader", () => {
       "href",
       "https://www.youtube.com/@pedrossoares",
     );
-    expect(screen.getByRole("link", { name: "RSS" })).toHaveAttribute(
-      "href",
-      "/rss.xml",
-    );
+    expect(screen.queryByRole("link", { name: "RSS" })).not.toBeInTheDocument();
   });
 });
 
