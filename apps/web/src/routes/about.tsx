@@ -1,6 +1,7 @@
 import { Link, Text } from "@blog/ui";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "#/lib/pageHead";
+import { withBase } from "#/lib/publicPath";
 import { linkedInUrl, youtubeUrl } from "#/lib/site";
 
 export const Route = createFileRoute("/about")({
@@ -34,7 +35,7 @@ function About() {
         <Link href={linkedInUrl} rel="me">LinkedIn</Link>.
       </Text>
       <Text>
-        <Link href="/">Ver os posts</Link>.
+        <Link href={withBase("/")}>Ver os posts</Link>.
       </Text>
     </>
   );

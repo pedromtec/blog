@@ -1,4 +1,5 @@
 import { Link, ReadingFrame } from "@blog/ui";
+import { withBase } from "#/lib/publicPath";
 import { SiteThemeToggle } from "./SiteThemeToggle";
 import styles from "./SiteHeader.module.css";
 
@@ -13,14 +14,14 @@ export function SiteHeader({ pathname = "/" }: SiteHeaderProps) {
   return (
     <ReadingFrame as="header" className={styles.header}>
       <Link
-        href="/"
+        href={withBase("/")}
         className={styles.brand}
         aria-current={onHome ? "page" : undefined}
       >
         Pedro Soares
       </Link>
       <nav className={styles.nav} aria-label="Principal">
-        <Link href="/about" aria-current={onAbout ? "page" : undefined}>
+        <Link href={withBase("/about")} aria-current={onAbout ? "page" : undefined}>
           Sobre
         </Link>
       </nav>

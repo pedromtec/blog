@@ -14,12 +14,21 @@ export type SeriesNavProps = {
   previous: SeriesNavItem | null;
   next: SeriesNavItem | null;
   currentSlug: string;
+  postHref?: (slug: string) => string;
   className?: string;
 };
 
-function neighborLink(prefix: string, item: SeriesNavItem): ReactNode {
+function defaultPostHref(slug: string) {
+  return `/posts/${slug}`;
+}
+
+function neighborLink(
+  prefix: string,
+  item: SeriesNavItem,
+  postHref: (slug: string) => string,
+): ReactNode {
   return (
-    <Link href={`/posts/${item.slug}`}>{`${prefix}: ${item.title}`}</Link>
+    <Link href={postHref(item.slug)}>{`${prefix}: ${item.title}`}</Link>
   );
 }
 
@@ -28,6 +37,7 @@ export function SeriesNav({
   previous,
   next,
   currentSlug,
+  postHref = defaultPostHref,
   className,
 }: SeriesNavProps) {
   const headingId = useId();
@@ -43,15 +53,15 @@ export function SeriesNav({
             {post.slug === currentSlug ? (
               <span aria-current="page">{post.title}</span>
             ) : (
-              <Link href={`/posts/${post.slug}`}>{post.title}</Link>
+              <Link href={postHref(post.slug)}>{post.title}</Link>
             )}
           </li>
         ))}
       </ol>
       {previous || next ? (
         <p className={styles.neighbors}>
-          {previous ? neighborLink("Anterior", previous) : null}
-          {next ? neighborLink("Próximo", next) : null}
+          {previous ? neighborLink("Anterior", previous, postHref) : null}
+          {next ? neighborLink("Próximo", next, postHref) : null}
         </p>
       ) : null}
     </nav>

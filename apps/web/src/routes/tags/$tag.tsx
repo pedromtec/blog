@@ -4,6 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PostFeed } from "#/components/PostFeed";
 import { TagFilter } from "#/components/TagFilter";
 import { pageHead } from "#/lib/pageHead";
+import { withBase } from "#/lib/publicPath";
 import { loadPublishedTag } from "#/lib/publicContent";
 
 export const Route = createFileRoute("/tags/$tag")({
@@ -30,7 +31,7 @@ function TagNotFound() {
         Tag não encontrada
       </Text>
       <Text>Não há posts com essa tag.</Text>
-      <Link href="/">Todos os posts</Link>
+      <Link href={withBase("/")}>Todos os posts</Link>
     </>
   );
 }
@@ -47,7 +48,7 @@ function TagPage() {
       {posts.length === 0 ? (
         <>
           <Text tone="muted">Ainda não há posts neste assunto.</Text>
-          <Link href="/">Ver todos os posts</Link>
+          <Link href={withBase("/")}>Ver todos os posts</Link>
         </>
       ) : (
         <PostFeed posts={posts} />

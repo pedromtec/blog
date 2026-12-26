@@ -8,6 +8,7 @@ import {
 import { Link, ReadingFrame, SkipLink, Text, themeBootScript } from "@blog/ui";
 import { SiteFooter } from "#/components/SiteFooter";
 import { SiteHeader } from "#/components/SiteHeader";
+import { withBase, withoutBase } from "#/lib/publicPath";
 import { siteDescription, siteName } from "#/lib/site";
 import appCss from "../styles.css?url";
 
@@ -42,7 +43,7 @@ export const Route = createRootRoute({
         rel: "alternate",
         type: "application/rss+xml",
         title: siteName,
-        href: "/rss.xml",
+        href: withBase("/rss.xml"),
       },
     ],
   }),
@@ -55,7 +56,7 @@ function RoutedSiteHeader() {
     select: (state) => state.location.pathname,
   });
 
-  return <SiteHeader pathname={pathname} />;
+  return <SiteHeader pathname={withoutBase(pathname)} />;
 }
 
 function NotFound() {
@@ -65,7 +66,7 @@ function NotFound() {
         Página não encontrada
       </Text>
       <Text>Esse endereço não existe.</Text>
-      <Link href="/">Voltar para o início</Link>
+      <Link href={withBase("/")}>Voltar para o início</Link>
     </>
   );
 }

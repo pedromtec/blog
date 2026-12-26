@@ -1,6 +1,7 @@
 import { MDXProvider } from "@mdx-js/react";
 import { Callout, CodeBlock, Link, Prose } from "@blog/ui";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { withBase } from "#/lib/publicPath";
 import { MermaidDiagram } from "./MermaidDiagram";
 
 type MdxPreProps = ComponentPropsWithoutRef<"pre"> & {
@@ -44,7 +45,7 @@ function MdxAside({ "data-callout": callout, ...props }: MdxAsideProps) {
 
 function MdxAnchor({ href, children, ...props }: ComponentPropsWithoutRef<"a">) {
   return (
-    <Link href={href ?? "#"} {...props}>
+    <Link href={withBase(href ?? "#")} {...props}>
       {children}
     </Link>
   );

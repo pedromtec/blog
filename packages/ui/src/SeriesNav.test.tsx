@@ -67,4 +67,20 @@ describe("SeriesNav", () => {
       screen.queryByRole("link", { name: /Próximo:/ }),
     ).not.toBeInTheDocument();
   });
+
+  it("uses a custom post href when the site is not at the root", () => {
+    render(
+      <SeriesNav
+        posts={posts}
+        previous={null}
+        next={posts[1]}
+        currentSlug="aula-big-o"
+        postHref={(slug) => `/blog/posts/${slug}`}
+      />,
+    );
+
+    expect(
+      screen.getByRole("link", { name: "Complexidade na prática" }),
+    ).toHaveAttribute("href", "/blog/posts/complexidade-na-pratica");
+  });
 });
