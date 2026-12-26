@@ -10,6 +10,16 @@ import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import { defineConfig } from "vite";
 
+function publicBase() {
+  const raw = process.env.BASE_PATH?.trim() || "/";
+  if (raw === "/") {
+    return "/";
+  }
+
+  const withLeading = raw.startsWith("/") ? raw : `/${raw}`;
+  return withLeading.endsWith("/") ? withLeading : `${withLeading}/`;
+}
+
 const mdxPlugin = {
   enforce: "pre" as const,
   ...mdx({
@@ -34,6 +44,7 @@ const mdxPlugin = {
 };
 
 export default defineConfig({
+  base: publicBase(),
   resolve: { tsconfigPaths: true },
   ssr: {
     noExternal: ["@blog/content", "@blog/ui"],

@@ -1,6 +1,7 @@
 import { labelFromSlug, topicLabel, type PostSummary } from "@blog/content";
 import { Link, PostTypeLabel, Tag, tagTopics, Text } from "@blog/ui";
 import { formatDate } from "#/lib/formatDate";
+import { withBase } from "#/lib/publicPath";
 import styles from "./PostFeed.module.css";
 
 type PostFeedProps = {
@@ -12,7 +13,7 @@ export function PostFeed({ posts }: PostFeedProps) {
     return (
       <>
         <Text tone="muted">Ainda não há posts publicados.</Text>
-        <Link href="/about">Sobre o blog</Link>
+        <Link href={withBase("/about")}>Sobre o blog</Link>
       </>
     );
   }
@@ -28,7 +29,7 @@ export function PostFeed({ posts }: PostFeedProps) {
             </Text>
           </div>
           <Text as="h2" size="lg">
-            <Link href={`/posts/${post.slug}`} quiet className={styles.title}>
+            <Link href={withBase(`/posts/${post.slug}`)} quiet className={styles.title}>
               {post.title}
             </Link>
           </Text>
@@ -43,7 +44,7 @@ export function PostFeed({ posts }: PostFeedProps) {
               {post.tags.map((tag) => (
                 <li key={tag}>
                   <Tag
-                    href={`/tags/${tag}`}
+                    href={withBase(`/tags/${tag}`)}
                     topic={tagTopics.find((topic) => topic === tag)}
                   >
                     {topicLabel(tag)}

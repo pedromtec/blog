@@ -6,6 +6,7 @@ import { MdxContent } from "#/components/MdxContent";
 import { formatDate } from "#/lib/formatDate";
 import { pageHead } from "#/lib/pageHead";
 import { getPostContent } from "#/lib/postContent";
+import { withBase } from "#/lib/publicPath";
 import { loadPublishedPost } from "#/lib/publicContent";
 import { youtubeUrl } from "#/lib/site";
 import styles from "./slug.module.css";
@@ -70,7 +71,7 @@ function PostPage() {
             {post.tags.map((tag) => (
               <li key={tag}>
                 <Tag
-                  href={`/tags/${tag}`}
+                  href={withBase(`/tags/${tag}`)}
                   topic={tagTopics.find((topic) => topic === tag)}
                 >
                   {topicLabel(tag)}
@@ -86,6 +87,7 @@ function PostPage() {
           previous={series.previous}
           next={series.next}
           currentSlug={post.slug}
+          postHref={(slug) => withBase(`/posts/${slug}`)}
         />
       ) : null}
     </>
