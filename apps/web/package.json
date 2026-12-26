@@ -10,6 +10,7 @@
     "generate-routes": "vite build",
     "build": "vite build",
     "preview": "vite preview",
+    "verify-prerender": "node scripts/verify-prerender.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

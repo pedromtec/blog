@@ -1,3 +1,4 @@
+import { loadPrerenderParams } from "@blog/content/prerender";
 import { blogContentPlugin } from "@blog/content/vite-plugin";
 import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -14,9 +15,13 @@ export default defineConfig({
   plugins: [
     blogContentPlugin(),
     tanstackStart({
+      // Start 1.170 lists dynamic routes via `pages`. Route-level
+      // prerenderParams is not released yet; this is the same contract.
+      pages: loadPrerenderParams(),
       prerender: {
         enabled: true,
         crawlLinks: true,
+        failOnError: true,
       },
     }),
     viteReact(),

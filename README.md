@@ -15,6 +15,8 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm --filter @blog/web dev
+pnpm --filter @blog/web build
+pnpm --filter @blog/web verify-prerender
 ```
 
 ## Workspace

@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   quality:
-    name: Lint, types, and tests
+    name: Lint, types, tests, and prerender
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -40,3 +40,9 @@ jobs:
 
       - name: Vitest
         run: pnpm test
+
+      - name: Build web
+        run: pnpm --filter @blog/web build
+
+      - name: Verify prerendered HTML
+        run: pnpm --filter @blog/web verify-prerender
