@@ -1,5 +1,6 @@
 import { Slot } from "radix-ui";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { cx } from "./cx";
 import styles from "./Text.module.css";
 
 const sizeClass = {
@@ -38,9 +39,7 @@ export function Text({
 
   return (
     <Comp
-      className={[styles.text, sizeClass[size], toneClass[tone], className]
-        .filter(Boolean)
-        .join(" ")}
+      className={cx(styles.text, sizeClass[size], toneClass[tone], className)}
       {...props}
     >
       {children}

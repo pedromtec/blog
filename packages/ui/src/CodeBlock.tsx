@@ -4,6 +4,7 @@ import {
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react";
+import { cx } from "./cx";
 import styles from "./CodeBlock.module.css";
 
 export type CodeBlockProps = {
@@ -38,12 +39,12 @@ export function CodeBlock({ className, children, ...props }: CodeBlockProps) {
   }
 
   return (
-    <div className={[styles.block, className].filter(Boolean).join(" ")} {...props}>
+    <div className={cx(styles.block, className)} {...props}>
       <button type="button" className={styles.copy} onClick={copy}>
         Copiar código
       </button>
       {children}
-      <p id={statusId} className={styles.status} aria-live="polite">
+      <p id={statusId} role="status" className={styles.status} aria-live="polite">
         {copied ? "Código copiado" : ""}
       </p>
     </div>

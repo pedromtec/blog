@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { cx } from "./cx";
 import styles from "./SkipLink.module.css";
 
 export type SkipLinkProps = {
@@ -15,7 +16,7 @@ export function SkipLink({
   return (
     <a
       href={href}
-      className={[styles.skip, className].filter(Boolean).join(" ")}
+      className={cx(styles.skip, className)}
       {...props}
     >
       {children}

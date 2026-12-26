@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef } from "react";
+import { cx } from "./cx";
 import styles from "./PostTypeLabel.module.css";
 
 export const postTypeLabels = {
@@ -20,7 +21,7 @@ export function PostTypeLabel({
 }: PostTypeLabelProps) {
   return (
     <span
-      className={[styles.label, className].filter(Boolean).join(" ")}
+      className={cx(styles.label, className)}
       {...props}
     >
       {postTypeLabels[type]}

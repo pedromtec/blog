@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "plugins": ["@stryker-mutator/vitest-runner"],
+  "vitest": {
+    "configFile": "vitest.config.ts"
+  },
+  "mutate": [
+    "packages/content/src/catalog.ts",
+    "packages/content/src/parse.ts",
+    "packages/content/src/schema.ts",
+    "packages/content/src/prerender.ts",
+    "packages/content/src/mdx/remarkCallouts.ts",
+    "packages/content/src/mdx/remarkImageAlt.ts",
+    "packages/content/src/mdx/remarkMermaidCaption.ts",
+    "packages/ui/src/Callout.tsx",
+    "packages/ui/src/CodeBlock.tsx",
+    "packages/ui/src/Link.tsx",
+    "packages/ui/src/PostTypeLabel.tsx",
+    "packages/ui/src/Prose.tsx",
+    "packages/ui/src/SkipLink.tsx",
+    "packages/ui/src/Text.tsx",
+    "packages/ui/src/YouTube.tsx",
+    "packages/ui/src/cx.ts"
+  ],
+  "ignoreStatic": true,
+  "thresholds": {
+    "high": 80,
+    "low": 80,
+    "break": 80
+  },
+  "reporters": ["clear-text", "progress"],
+  "concurrency": 4,
+  "timeoutMS": 20000,
+  "dryRunTimeoutMinutes": 5
+}

@@ -1,5 +1,6 @@
 import { Slot } from "radix-ui";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { cx } from "./cx";
 import styles from "./Link.module.css";
 
 export type LinkProps = {
@@ -17,7 +18,7 @@ export function Link({
 
   return (
     <Comp
-      className={[styles.link, className].filter(Boolean).join(" ")}
+      className={cx(styles.link, className)}
       {...props}
     >
       {children}
