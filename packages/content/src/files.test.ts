@@ -14,7 +14,7 @@ describe("loadPostsFromDirectory", () => {
     const posts = loadPostsFromDirectory(fixturesPosts);
     const catalog = loadCatalogFromDirectory(fixturesPosts);
 
-    expect(posts.map((entry) => entry.slug).sort()).toEqual([
+    expect(posts.map((entry) => entry.slug).toSorted()).toEqual([
       "aula-big-o",
       "complexidade-na-pratica",
       "notas-de-aula",

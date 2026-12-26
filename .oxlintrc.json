@@ -7,6 +7,18 @@
       "version": "19.2.0"
     }
   },
+  "rules": {
+    "unicorn/no-array-sort": ["error", { "allowAfterSpread": true }],
+    "vitest/no-conditional-in-test": "error",
+    "vitest/consistent-test-filename": [
+      "error",
+      { "pattern": ".*\\.test\\.(ts|tsx)$" }
+    ],
+    "vitest/consistent-test-it": ["error", { "fn": "it" }],
+    "vitest/prefer-each": "error",
+    "vitest/prefer-hooks-on-top": "error",
+    "vitest/prefer-called-times": "error"
+  },
   "ignorePatterns": [
     "**/dist/**",
     "**/node_modules/**",
