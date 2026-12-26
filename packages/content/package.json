@@ -5,6 +5,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
+    "./prerender": "./src/prerender.ts",
     "./vite-plugin": "./src/vite-plugin.ts"
   },
   "scripts": {
