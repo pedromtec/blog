@@ -28,7 +28,12 @@ const problems = findPrerenderProblems({
     },
     {
       path: "/posts/aula-big-o",
-      snippets: ["Aula didática sobre Big O", "A notação Big O descreve"],
+      snippets: [
+        "Aula didática sobre Big O",
+        "A notação Big O descreve",
+        "youtube-nocookie.com/embed/xxxxxxxxxxx",
+        "Player do YouTube",
+      ],
     },
     {
       path: "/posts/testes-de-mutacao",
