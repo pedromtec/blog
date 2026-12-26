@@ -1,4 +1,4 @@
-import { Link, PostTypeLabel, Text } from "@blog/ui";
+import { Link, PostTypeLabel, Text, YouTube } from "@blog/ui";
 import { createFileRoute } from "@tanstack/react-router";
 import { createElement } from "react";
 import { MdxContent } from "#/components/MdxContent";
@@ -40,6 +40,9 @@ function PostPage() {
         {post.title}
       </Text>
       <Text>{post.description}</Text>
+      {post.youtube ? (
+        <YouTube id={post.youtube} title={`Vídeo: ${post.title}`} />
+      ) : null}
       {post.tags.length > 0 ? (
         <ul className={styles.tags} aria-label="Tags">
           {post.tags.map((tag) => (

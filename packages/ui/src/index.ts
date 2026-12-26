@@ -13,3 +13,5 @@ export { SkipLink } from "./SkipLink";
 export type { SkipLinkProps } from "./SkipLink";
 export { Text } from "./Text";
 export type { TextProps } from "./Text";
+export { YouTube } from "./YouTube";
+export type { YouTubeProps } from "./YouTube";
