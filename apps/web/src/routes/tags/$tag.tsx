@@ -1,6 +1,8 @@
-import { Text } from "@blog/ui";
+import { topicLabel } from "@blog/content";
+import { Link, Text } from "@blog/ui";
 import { createFileRoute } from "@tanstack/react-router";
 import { PostFeed } from "#/components/PostFeed";
+import { TagFilter } from "#/components/TagFilter";
 import { pageHead } from "#/lib/pageHead";
 import { loadPublishedTag } from "#/lib/publicContent";
 
@@ -12,26 +14,44 @@ export const Route = createFileRoute("/tags/$tag")({
     }
 
     return pageHead({
-      title: loaderData.tag,
-      description: `Posts publicados com a tag ${loaderData.tag}.`,
+      title: topicLabel(loaderData.tag),
+      description: `Posts publicados com a tag ${topicLabel(loaderData.tag)}.`,
       path: `/tags/${loaderData.tag}`,
     });
   },
+  notFoundComponent: TagNotFound,
   component: TagPage,
 });
 
+function TagNotFound() {
+  return (
+    <>
+      <Text as="h1" size="xl">
+        Tag não encontrada
+      </Text>
+      <Text>Não há posts com essa tag.</Text>
+      <Link href="/">Todos os posts</Link>
+    </>
+  );
+}
+
 function TagPage() {
-  const { tag, posts } = Route.useLoaderData();
+  const { tag, posts, tags } = Route.useLoaderData();
 
   return (
     <>
-      <Text as="span" size="sm" tone="muted">
-        Tag
-      </Text>
       <Text as="h1" size="xl">
-        {tag}
+        {topicLabel(tag)}
       </Text>
-      <PostFeed posts={posts} />
+      <TagFilter tags={tags} current={tag} />
+      {posts.length === 0 ? (
+        <>
+          <Text tone="muted">Ainda não há posts neste assunto.</Text>
+          <Link href="/">Ver todos os posts</Link>
+        </>
+      ) : (
+        <PostFeed posts={posts} />
+      )}
     </>
   );
 }

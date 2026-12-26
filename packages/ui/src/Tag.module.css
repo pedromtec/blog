@@ -1,0 +1,75 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.5rem;
+  padding: 0.15em 0.7em;
+  border: 1px solid var(--color-border, currentColor);
+  border-radius: var(--radius-pill, 999px);
+  color: var(--color-text, CanvasText);
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-size: var(--font-size-sm, 0.95rem);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.tag:hover,
+.tag:focus-visible {
+  color: var(--color-accent, Highlight);
+  border-color: var(--color-accent, Highlight);
+  text-decoration: none;
+}
+
+.tag[data-topic="frontend"] {
+  --tag-fg: var(--tag-frontend-fg);
+  --tag-bg: var(--tag-frontend-bg);
+  --tag-bd: var(--tag-frontend-border);
+}
+
+.tag[data-topic="system-design"] {
+  --tag-fg: var(--tag-system-design-fg);
+  --tag-bg: var(--tag-system-design-bg);
+  --tag-bd: var(--tag-system-design-border);
+}
+
+.tag[data-topic="ia"] {
+  --tag-fg: var(--tag-ia-fg);
+  --tag-bg: var(--tag-ia-bg);
+  --tag-bd: var(--tag-ia-border);
+}
+
+.tag[data-topic="computacao"] {
+  --tag-fg: var(--tag-computacao-fg);
+  --tag-bg: var(--tag-computacao-bg);
+  --tag-bd: var(--tag-computacao-border);
+}
+
+.tag[data-topic="engenharia-de-software"] {
+  --tag-fg: var(--tag-engenharia-fg);
+  --tag-bg: var(--tag-engenharia-bg);
+  --tag-bd: var(--tag-engenharia-border);
+}
+
+.tag[data-topic] {
+  color: var(--tag-fg);
+  background: var(--tag-bg);
+  border-color: var(--tag-bd);
+}
+
+.tag[data-topic]:hover,
+.tag[data-topic]:focus-visible {
+  color: var(--tag-fg);
+  border-color: var(--tag-bd);
+  filter: brightness(1.08);
+}
+
+.current {
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.current:hover,
+.current:focus-visible {
+  color: var(--tag-fg, var(--color-text, CanvasText));
+  border-color: var(--tag-bd, var(--color-text, currentColor));
+}

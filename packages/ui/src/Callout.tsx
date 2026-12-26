@@ -1,13 +1,19 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { useId, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { cx } from "./cx";
+import { Icon, type IconName } from "./Icon";
 import styles from "./Callout.module.css";
 
 export const calloutLabels = {
-  note: "Nota",
+  note: "Observação",
   warning: "Atenção",
 } as const;
 
 export type CalloutKind = keyof typeof calloutLabels;
+
+const calloutIcons: Record<CalloutKind, IconName> = {
+  note: "info",
+  warning: "warning",
+};
 
 export type CalloutProps = {
   kind?: CalloutKind;
@@ -20,12 +26,18 @@ export function Callout({
   children,
   ...props
 }: CalloutProps) {
+  const labelId = useId();
+
   return (
     <aside
       className={cx(styles.callout, styles[kind], className)}
       {...props}
+      aria-labelledby={labelId}
     >
-      <strong className={styles.label}>{calloutLabels[kind]}</strong>
+      <p className={styles.label} id={labelId}>
+        <Icon name={calloutIcons[kind]} data-testid="callout-icon" />
+        {calloutLabels[kind]}
+      </p>
       <div className={styles.body}>{children}</div>
     </aside>
   );

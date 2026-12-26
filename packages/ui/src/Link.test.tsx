@@ -24,4 +24,29 @@ describe("Link", () => {
       "https://www.youtube.com/@pedrossoares",
     );
   });
+
+  it("keeps the visible name when a decorative icon is set", () => {
+    render(
+      <Link href="/rss.xml" icon="rss">
+        RSS
+      </Link>,
+    );
+
+    expect(screen.getByRole("link", { name: "RSS" })).toHaveAttribute(
+      "href",
+      "/rss.xml",
+    );
+  });
+
+  it("can render a quiet title link", () => {
+    render(
+      <Link href="/posts/aula-big-o" quiet>
+        Aula didática sobre Big O
+      </Link>,
+    );
+
+    expect(
+      screen.getByRole("link", { name: "Aula didática sobre Big O" }),
+    ).toHaveAttribute("href", "/posts/aula-big-o");
+  });
 });

@@ -1,4 +1,4 @@
-import type { PostType } from "./schema";
+import type { PostType, TopicSlug } from "./schema";
 
 export type Post = {
   slug: string;
@@ -6,7 +6,7 @@ export type Post = {
   description: string;
   date: string;
   type: PostType;
-  tags: string[];
+  tags: TopicSlug[];
   series?: string;
   youtube?: string;
   draft: boolean;
@@ -31,5 +31,6 @@ export type ContentCatalog = {
   listPublishedPosts: () => PostSummary[];
   getPost: (slug: string) => Post | undefined;
   listPostsByTag: (tag: string) => PostSummary[];
+  listPublishedTags: () => string[];
   getSeriesNavigation: (slug: string) => SeriesNavigation | undefined;
 };

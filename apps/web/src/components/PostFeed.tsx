@@ -1,5 +1,5 @@
-import { Link, PostTypeLabel, Text } from "@blog/ui";
-import type { PostSummary } from "@blog/content";
+import { labelFromSlug, topicLabel, type PostSummary } from "@blog/content";
+import { Link, PostTypeLabel, Tag, tagTopics, Text } from "@blog/ui";
 import { formatDate } from "#/lib/formatDate";
 import styles from "./PostFeed.module.css";
 
@@ -9,7 +9,12 @@ type PostFeedProps = {
 
 export function PostFeed({ posts }: PostFeedProps) {
   if (posts.length === 0) {
-    return <Text tone="muted">Nenhum post publicado.</Text>;
+    return (
+      <>
+        <Text tone="muted">Ainda não há posts publicados.</Text>
+        <Link href="/about">Sobre o blog</Link>
+      </>
+    );
   }
 
   return (
@@ -23,9 +28,30 @@ export function PostFeed({ posts }: PostFeedProps) {
             </Text>
           </div>
           <Text as="h2" size="lg">
-            <Link href={`/posts/${post.slug}`}>{post.title}</Link>
+            <Link href={`/posts/${post.slug}`} quiet className={styles.title}>
+              {post.title}
+            </Link>
           </Text>
           <Text>{post.description}</Text>
+          {post.series ? (
+            <Text size="sm" tone="muted">
+              Série: {labelFromSlug(post.series)}
+            </Text>
+          ) : null}
+          {post.tags.length > 0 ? (
+            <ul className={styles.tags} aria-label="Assuntos">
+              {post.tags.map((tag) => (
+                <li key={tag}>
+                  <Tag
+                    href={`/tags/${tag}`}
+                    topic={tagTopics.find((topic) => topic === tag)}
+                  >
+                    {topicLabel(tag)}
+                  </Tag>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </li>
       ))}
     </ol>

@@ -9,6 +9,14 @@
 .item {
   display: grid;
   gap: var(--space-sm);
+  min-width: 0;
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .meta {
@@ -17,3 +25,19 @@
   align-items: center;
   gap: var(--space-sm);
 }
+
+.title {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.tags {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+  list-style: none;
+  font-family: var(--font-ui);
+}
+

@@ -10,7 +10,7 @@ description: "Por que a notação existe."
 date: "2026-12-21"
 type: artigo
 tags:
-  - algoritmos
+  - computacao
 draft: false`;
 
 describe("parsePost", () => {
@@ -23,7 +23,7 @@ describe("parsePost", () => {
       description: "Por que a notação existe.",
       date: "2026-12-21",
       type: "artigo",
-      tags: ["algoritmos"],
+      tags: ["computacao"],
       draft: false,
       body: "Corpo em Markdown.",
     });
@@ -51,36 +51,41 @@ description: "Como ler um gráfico de crescimento."
 date: "2026-12-21"
 type: video
 tags:
-  - complexidade
+  - computacao
 series: fundamentos-algoritmos
-youtube: "xxxxxxxxxxx"`),
+youtube: "AbCdeFGhiJK"`),
       "aula-big-o",
     );
 
     expect(post.type).toBe("video");
-    expect(post.youtube).toBe("xxxxxxxxxxx");
+    expect(post.youtube).toBe("AbCdeFGhiJK");
     expect(post.series).toBe("fundamentos-algoritmos");
   });
 
-  it("rejects a video post without a YouTube id", () => {
-    expect(() =>
-      parsePost(
-        source(`title: "Vídeo sem id"
-description: "Falta o campo youtube."
+  it("accepts a video post without a YouTube id", () => {
+    const post = parsePost(
+      source(`title: "Vídeo sem id"
+description: "O texto vale sem o vídeo."
 date: "2026-12-21"
 type: video`),
-        "video-sem-id",
-      ),
-    ).toThrow(ContentError);
+      "video-sem-id",
+    );
+
+    expect(post.type).toBe("video");
+    expect("youtube" in post).toBe(false);
+  });
+
+  it("rejects a placeholder YouTube id", () => {
     expect(() =>
       parsePost(
-        source(`title: "Vídeo sem id"
-description: "Falta o campo youtube."
+        source(`title: "Vídeo"
+description: "Id falso."
 date: "2026-12-21"
-type: video`),
-        "video-sem-id",
+type: video
+youtube: "xxxxxxxxxxx"`),
+        "video-placeholder",
       ),
-    ).toThrow(/youtube id/);
+    ).toThrow(/placeholder/);
   });
 
   it("rejects a YouTube URL or iframe instead of an id", () => {
@@ -105,6 +110,20 @@ youtube: "<iframe src='https://youtube.com/embed/xxxxxxxxxxx'>"`),
         "video-iframe",
       ),
     ).toThrow(/YouTube video id/);
+  });
+
+  it("rejects a tag outside the topic vocabulary", () => {
+    expect(() =>
+      parsePost(
+        source(`title: "Fora do vocabulário"
+description: "Tag antiga."
+date: "2026-12-21"
+type: nota
+tags:
+  - algoritmos`),
+        "tag-antiga",
+      ),
+    ).toThrow(/Invalid option/i);
   });
 
   it("rejects an invalid slug taken from the filename", () => {

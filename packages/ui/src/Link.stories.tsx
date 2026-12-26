@@ -20,7 +20,17 @@ export const External: Story = {
   args: {
     href: "https://www.youtube.com/@pedrossoares",
     rel: "me",
+    icon: "youtube",
     children: "YouTube",
+  },
+};
+
+export const Feed: Story = {
+  args: {
+    href: "/rss.xml",
+    type: "application/rss+xml",
+    icon: "rss",
+    children: "RSS",
   },
 };
 
@@ -28,7 +38,7 @@ export const AsChild: Story = {
   args: {
     asChild: true,
     href: undefined,
-    children: <a href="/tags/algoritmos">algoritmos</a>,
+    children: <a href="/tags/computacao">Computação</a>,
   },
 };
 

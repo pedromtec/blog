@@ -33,6 +33,9 @@ function About() {
         Canal no <Link href={youtubeUrl} rel="me">YouTube</Link>. Perfil no{" "}
         <Link href={linkedInUrl} rel="me">LinkedIn</Link>.
       </Text>
+      <Text>
+        <Link href="/">Ver os posts</Link>.
+      </Text>
     </>
   );
 }

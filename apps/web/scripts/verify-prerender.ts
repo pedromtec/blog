@@ -43,19 +43,19 @@ const problems = findPrerenderProblems({
       snippets: [
         "Aula didática sobre Big O",
         "A notação Big O descreve",
-        "youtube-nocookie.com/embed/xxxxxxxxxxx",
-        "Player do YouTube",
+        "O player não está disponível",
+        "O texto do post vale sem o vídeo",
         "Nesta série",
         "Próximo: Complexidade na prática",
       ],
     },
     {
       path: "/posts/testes-de-mutacao",
-      snippets: ["Nota", "Mutação não substitui o teste que você já escreveu"],
+      snippets: ["Observação", "Mutação não substitui o teste que você já escreveu"],
     },
     {
-      path: "/tags/algoritmos",
-      snippets: ["algoritmos", "Aula didática sobre Big O"],
+      path: "/tags/computacao",
+      snippets: ["Computação", "Aula didática sobre Big O"],
     },
   ],
   forbidsText: [
@@ -83,7 +83,7 @@ const problems = findPrerenderProblems({
         "https://pedrosoares.dev/",
         "https://pedrosoares.dev/about",
         "https://pedrosoares.dev/posts/aula-big-o",
-        "https://pedrosoares.dev/tags/algoritmos",
+        "https://pedrosoares.dev/tags/computacao",
       ],
     },
   ],

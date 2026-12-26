@@ -1,55 +1,169 @@
 :root {
   color-scheme: light;
-  --color-bg: #f5f5f3;
+  --color-bg: #f4f4f1;
   --color-text: #1a1b1e;
-  --color-text-muted: #5c5f66;
+  --color-text-muted: #4a4d54;
   --color-accent: #0b6b5b;
   --color-border: #d4d5d1;
+  --color-code-bg: #ecece8;
+  --color-callout-note-bg: #e7f0ed;
+  --color-callout-note-border: #3e7d70;
+  --color-callout-warning-bg: #f3ead8;
+  --color-callout-warning-border: #8a6840;
+  --color-callout-warning-fg: #4a3418;
   --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-ui: ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-size-sm: 0.95rem;
-  --font-size-md: 1.125rem;
-  --font-size-lg: 1.35rem;
-  --font-size-xl: 2.25rem;
+  --font-size-sm: clamp(0.875rem, 0.82rem + 0.22vw, 0.95rem);
+  --font-size-md: clamp(1.0625rem, 1rem + 0.4vw, 1.2rem);
+  --font-size-lg: clamp(1.25rem, 1.08rem + 0.85vw, 1.55rem);
+  --font-size-xl: clamp(1.7rem, 1.2rem + 2.1vw, 2.55rem);
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
   --space-lg: 2rem;
+  --space-xl: 3rem;
+  --gutter: max(1rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --touch: 2.75rem;
+  --radius: 0.75rem;
+  --radius-pill: 999px;
+  --tag-frontend-bg: #d7ebe6;
+  --tag-frontend-border: #3e7d70;
+  --tag-frontend-fg: #0a463d;
+  --tag-system-design-bg: #dce6f0;
+  --tag-system-design-border: #4a6a8a;
+  --tag-system-design-fg: #1c3a54;
+  --tag-ia-bg: #e6dff0;
+  --tag-ia-border: #6d5a82;
+  --tag-ia-fg: #3d2d52;
+  --tag-computacao-bg: #eee4d2;
+  --tag-computacao-border: #8a6840;
+  --tag-computacao-fg: #4a3418;
+  --tag-engenharia-bg: #e2e6d6;
+  --tag-engenharia-border: #5c6b3d;
+  --tag-engenharia-fg: #2f3a18;
   --measure: 65ch;
+  --shell: 48rem;
+  --line-body: 1.65;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: max(
+      1.5rem,
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-bg: #121314;
-    --color-text: #ecece8;
-    --color-text-muted: #a4a6ab;
-    --color-accent: #5ec8b8;
-    --color-border: #2a2c2e;
+    --color-bg: #1b1914;
+    --color-text: #f2ebe3;
+    --color-text-muted: #c5bdb3;
+    --color-accent: #8ec9bb;
+    --color-border: #3f3a32;
+    --color-code-bg: #141210;
+    --color-callout-note-bg: #1c322c;
+    --color-callout-note-border: #7eb5a8;
+    --color-callout-warning-bg: #322818;
+    --color-callout-warning-border: #c9a56a;
+    --color-callout-warning-fg: #ead7b4;
+    --tag-frontend-bg: #1c322c;
+    --tag-frontend-border: #7eb5a8;
+    --tag-frontend-fg: #c5e6dc;
+    --tag-system-design-bg: #1e2834;
+    --tag-system-design-border: #8aa4c2;
+    --tag-system-design-fg: #d0dcec;
+    --tag-ia-bg: #2a2332;
+    --tag-ia-border: #b09bc4;
+    --tag-ia-fg: #e0d2ec;
+    --tag-computacao-bg: #322818;
+    --tag-computacao-border: #c9a56a;
+    --tag-computacao-fg: #ead7b4;
+    --tag-engenharia-bg: #26291c;
+    --tag-engenharia-border: #a3b07a;
+    --tag-engenharia-fg: #dbe3c4;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #121314;
-  --color-text: #ecece8;
-  --color-text-muted: #a4a6ab;
-  --color-accent: #5ec8b8;
-  --color-border: #2a2c2e;
+  --color-bg: #1b1914;
+  --color-text: #f2ebe3;
+  --color-text-muted: #c5bdb3;
+  --color-accent: #8ec9bb;
+  --color-border: #3f3a32;
+  --color-code-bg: #141210;
+  --color-callout-note-bg: #1c322c;
+  --color-callout-note-border: #7eb5a8;
+  --color-callout-warning-bg: #322818;
+  --color-callout-warning-border: #c9a56a;
+  --color-callout-warning-fg: #ead7b4;
+  --tag-frontend-bg: #1c322c;
+  --tag-frontend-border: #7eb5a8;
+  --tag-frontend-fg: #c5e6dc;
+  --tag-system-design-bg: #1e2834;
+  --tag-system-design-border: #8aa4c2;
+  --tag-system-design-fg: #d0dcec;
+  --tag-ia-bg: #2a2332;
+  --tag-ia-border: #b09bc4;
+  --tag-ia-fg: #e0d2ec;
+  --tag-computacao-bg: #322818;
+  --tag-computacao-border: #c9a56a;
+  --tag-computacao-fg: #ead7b4;
+  --tag-engenharia-bg: #26291c;
+  --tag-engenharia-border: #a3b07a;
+  --tag-engenharia-fg: #dbe3c4;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-bg: #f5f5f3;
+  --color-bg: #f4f4f1;
   --color-text: #1a1b1e;
-  --color-text-muted: #5c5f66;
+  --color-text-muted: #4a4d54;
   --color-accent: #0b6b5b;
   --color-border: #d4d5d1;
+  --color-code-bg: #ecece8;
+  --color-callout-note-bg: #e7f0ed;
+  --color-callout-note-border: #3e7d70;
+  --color-callout-warning-bg: #f3ead8;
+  --color-callout-warning-border: #8a6840;
+  --color-callout-warning-fg: #4a3418;
+  --tag-frontend-bg: #d7ebe6;
+  --tag-frontend-border: #3e7d70;
+  --tag-frontend-fg: #0a463d;
+  --tag-system-design-bg: #dce6f0;
+  --tag-system-design-border: #4a6a8a;
+  --tag-system-design-fg: #1c3a54;
+  --tag-ia-bg: #e6dff0;
+  --tag-ia-border: #6d5a82;
+  --tag-ia-fg: #3d2d52;
+  --tag-computacao-bg: #eee4d2;
+  --tag-computacao-border: #8a6840;
+  --tag-computacao-fg: #4a3418;
+  --tag-engenharia-bg: #e2e6d6;
+  --tag-engenharia-border: #5c6b3d;
+  --tag-engenharia-fg: #2f3a18;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 html,
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

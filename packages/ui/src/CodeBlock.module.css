@@ -1,27 +1,74 @@
 .block {
+  margin: 0 0 var(--space-md, 1rem);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.frame {
   position: relative;
-  margin: 0;
+}
+
+.toolbar {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  z-index: 1;
 }
 
 .block pre {
   margin: 0;
-  padding: var(--space-md, 1rem);
+  padding: 2.85rem var(--space-md, 1rem) var(--space-md, 1rem);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--color-border, currentColor);
+  border-radius: var(--radius, 0.75rem);
+  background: var(--color-code-bg, var(--color-bg, Canvas));
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: var(--font-size-sm, 0.95rem);
 }
 
+.block :global(code[data-theme*=" "]),
+.block :global(code[data-theme*=" "] span) {
+  color: var(--shiki-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme="light"])) .block :global(code[data-theme*=" "]),
+  :global(html:not([data-theme="light"])) .block :global(code[data-theme*=" "] span) {
+    color: var(--shiki-dark);
+  }
+}
+
+:global(html[data-theme="dark"]) .block :global(code[data-theme*=" "]),
+:global(html[data-theme="dark"]) .block :global(code[data-theme*=" "] span) {
+  color: var(--shiki-dark);
+}
+
+:global(html[data-theme="light"]) .block :global(code[data-theme*=" "]),
+:global(html[data-theme="light"]) .block :global(code[data-theme*=" "] span) {
+  color: var(--shiki-light);
+}
+
 .copy {
-  position: absolute;
-  top: var(--space-sm, 0.5rem);
-  right: var(--space-sm, 0.5rem);
-  padding: var(--space-xs, 0.25rem) var(--space-sm, 0.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 1.75rem;
+  min-width: 1.75rem;
+  padding: 0.15rem 0.45rem;
   border: 1px solid var(--color-border, currentColor);
+  border-radius: 0.4rem;
   background: var(--color-bg, Canvas);
   color: var(--color-text, CanvasText);
   font-family: var(--font-ui, system-ui, sans-serif);
-  font-size: var(--font-size-sm, 0.95rem);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.copy:hover {
+  color: var(--color-accent, Highlight);
+  border-color: var(--color-accent, Highlight);
 }
 
 .copy:focus-visible {

@@ -19,11 +19,15 @@
     "packages/ui/src/Link.tsx",
     "packages/ui/src/PostTypeLabel.tsx",
     "packages/ui/src/Prose.tsx",
+    "packages/ui/src/ReadingFrame.tsx",
     "packages/ui/src/SeriesNav.tsx",
     "packages/ui/src/SkipLink.tsx",
+    "packages/ui/src/Tag.tsx",
     "packages/ui/src/Text.tsx",
+    "packages/ui/src/ThemeToggle.tsx",
     "packages/ui/src/YouTube.tsx",
-    "packages/ui/src/cx.ts"
+    "packages/ui/src/cx.ts",
+    "packages/ui/src/theme.ts"
   ],
   "ignoreStatic": true,
   "thresholds": {

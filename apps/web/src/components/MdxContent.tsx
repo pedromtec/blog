@@ -5,15 +5,26 @@ import { MermaidDiagram } from "./MermaidDiagram";
 
 type MdxPreProps = ComponentPropsWithoutRef<"pre"> & {
   "data-language"?: string;
+  "data-caption"?: string;
 };
 
 type MdxAsideProps = ComponentPropsWithoutRef<"aside"> & {
   "data-callout"?: string;
 };
 
-function MdxPre({ "data-language": language, ...props }: MdxPreProps) {
+function MdxPre({
+  "data-language": language,
+  "data-caption": caption,
+  ...props
+}: MdxPreProps) {
   if (language === "mermaid") {
-    return <MermaidDiagram data-language={language} {...props} />;
+    return (
+      <MermaidDiagram
+        data-language={language}
+        data-caption={caption}
+        {...props}
+      />
+    );
   }
 
   return (
@@ -47,7 +58,7 @@ const components = {
 
 export function MdxContent({ children }: { children: ReactNode }) {
   return (
-    <Prose>
+    <Prose id="texto">
       <MDXProvider components={components}>{children}</MDXProvider>
     </Prose>
   );

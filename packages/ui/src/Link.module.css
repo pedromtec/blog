@@ -3,6 +3,12 @@
   text-underline-offset: 0.15em;
 }
 
+.withIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
 .link:hover {
   text-decoration-thickness: 0.12em;
 }
@@ -10,4 +16,16 @@
 .link:focus-visible {
   outline: 2px solid var(--color-accent, currentColor);
   outline-offset: 2px;
+}
+
+.quiet {
+  color: var(--color-text, inherit);
+  text-decoration: none;
+}
+
+.quiet:hover,
+.quiet:focus-visible {
+  color: var(--color-accent, inherit);
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
 }

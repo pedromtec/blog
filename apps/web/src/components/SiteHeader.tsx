@@ -1,20 +1,30 @@
-import { Link } from "@blog/ui";
-import { youtubeUrl } from "#/lib/site";
+import { Link, ReadingFrame } from "@blog/ui";
+import { SiteThemeToggle } from "./SiteThemeToggle";
 import styles from "./SiteHeader.module.css";
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  pathname?: string;
+};
+
+export function SiteHeader({ pathname = "/" }: SiteHeaderProps) {
+  const onHome = pathname === "/";
+  const onAbout = pathname === "/about";
+
   return (
-    <header className={styles.header}>
-      <Link href="/" className={styles.brand}>
+    <ReadingFrame as="header" className={styles.header}>
+      <Link
+        href="/"
+        className={styles.brand}
+        aria-current={onHome ? "page" : undefined}
+      >
         Pedro Soares
       </Link>
       <nav className={styles.nav} aria-label="Principal">
-        <Link href="/">Início</Link>
-        <Link href="/about">Sobre</Link>
-        <Link href={youtubeUrl} rel="me">
-          YouTube
+        <Link href="/about" aria-current={onAbout ? "page" : undefined}>
+          Sobre
         </Link>
       </nav>
-    </header>
+      <SiteThemeToggle className={styles.theme} />
+    </ReadingFrame>
   );
 }

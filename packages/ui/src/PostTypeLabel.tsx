@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { cx } from "./cx";
+import { Icon, type IconName } from "./Icon";
 import styles from "./PostTypeLabel.module.css";
 
 export const postTypeLabels = {
@@ -9,6 +10,12 @@ export const postTypeLabels = {
 } as const;
 
 export type PostTypeName = keyof typeof postTypeLabels;
+
+const postTypeIcons: Record<PostTypeName, IconName> = {
+  artigo: "article",
+  video: "play",
+  nota: "note",
+};
 
 export type PostTypeLabelProps = {
   type: PostTypeName;
@@ -23,7 +30,9 @@ export function PostTypeLabel({
     <span
       className={cx(styles.label, className)}
       {...props}
+      aria-label={`Tipo: ${postTypeLabels[type]}`}
     >
+      <Icon name={postTypeIcons[type]} />
       {postTypeLabels[type]}
     </span>
   );

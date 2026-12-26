@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
-import { Link, SkipLink, Text } from "@blog/ui";
+import {
+  HeadContent,
+  Scripts,
+  createRootRoute,
+  useRouterState,
+} from "@tanstack/react-router";
+import { Link, ReadingFrame, SkipLink, Text, themeBootScript } from "@blog/ui";
 import { SiteFooter } from "#/components/SiteFooter";
 import { SiteHeader } from "#/components/SiteHeader";
 import { siteDescription, siteName } from "#/lib/site";
@@ -14,7 +19,7 @@ export const Route = createRootRoute({
       },
       {
         name: "viewport",
-        content: "width=device-width, initial-scale=1",
+        content: "width=device-width, initial-scale=1, viewport-fit=cover",
       },
       {
         title: siteName,
@@ -27,7 +32,7 @@ export const Route = createRootRoute({
     links: [
       {
         rel: "icon",
-        href: "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E",
+        href: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f4f1'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%230b6b5b'%3EP%3C/text%3E%3C/svg%3E",
       },
       {
         rel: "stylesheet",
@@ -44,6 +49,14 @@ export const Route = createRootRoute({
   notFoundComponent: NotFound,
   shellComponent: RootDocument,
 });
+
+function RoutedSiteHeader() {
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
+
+  return <SiteHeader pathname={pathname} />;
+}
 
 function NotFound() {
   return (
@@ -62,13 +75,14 @@ function RootDocument({ children }: { children: ReactNode }) {
     <html lang="pt-BR">
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body>
         <SkipLink />
-        <SiteHeader />
-        <main id="conteudo" tabIndex={-1}>
+        <RoutedSiteHeader />
+        <ReadingFrame as="main" id="conteudo" tabIndex={-1}>
           {children}
-        </main>
+        </ReadingFrame>
         <SiteFooter />
         <Scripts />
       </body>

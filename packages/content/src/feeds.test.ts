@@ -7,6 +7,7 @@ import {
   sitemapXml,
   rfc822Date,
 } from "./feeds";
+import { topicSlugs } from "./schema";
 import type { PostSummary } from "./types";
 
 const site = {
@@ -22,7 +23,7 @@ function summary(
     description: "Resumo.",
     date: "2026-12-21",
     type: "artigo",
-    tags: ["algoritmos"],
+    tags: ["computacao"],
     draft: false,
     ...overrides,
   };
@@ -132,27 +133,26 @@ describe("contentSitemapEntries", () => {
         summary({
           slug: "aula-big-o",
           title: "Aula",
-          tags: ["algoritmos", "complexidade"],
+          tags: ["computacao", "engenharia-de-software"],
           date: "2026-12-21",
         }),
         summary({
           slug: "testes",
           title: "Testes",
-          tags: ["algoritmos"],
+          tags: ["computacao"],
           date: "2026-12-23",
         }),
         summary({
           slug: "rascunho",
           title: "Rascunho",
-          tags: ["secreto"],
+          tags: ["ia"],
           draft: true,
         }),
       ]),
     ).toEqual([
       { path: "/posts/aula-big-o", lastmod: "2026-12-21" },
       { path: "/posts/testes", lastmod: "2026-12-23" },
-      { path: "/tags/algoritmos" },
-      { path: "/tags/complexidade" },
+      ...topicSlugs.map((tag) => ({ path: `/tags/${tag}` })),
     ]);
   });
 });
