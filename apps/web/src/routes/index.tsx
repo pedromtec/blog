@@ -1,10 +1,18 @@
 import { Text } from "@blog/ui";
 import { createFileRoute } from "@tanstack/react-router";
 import { PostFeed } from "#/components/PostFeed";
+import { pageHead } from "#/lib/pageHead";
 import { loadPublishedFeed } from "#/lib/publicContent";
+import { siteDescription, siteName } from "#/lib/site";
 
 export const Route = createFileRoute("/")({
   loader: () => loadPublishedFeed(),
+  head: () =>
+    pageHead({
+      title: siteName,
+      description: siteDescription,
+      path: "/",
+    }),
   component: Home,
 });
 

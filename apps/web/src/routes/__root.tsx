@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { Link, SkipLink, Text } from "@blog/ui";
+import { SiteFooter } from "#/components/SiteFooter";
 import { SiteHeader } from "#/components/SiteHeader";
+import { siteDescription, siteName } from "#/lib/site";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -15,7 +17,11 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "Pedro Soares",
+        title: siteName,
+      },
+      {
+        name: "description",
+        content: siteDescription,
       },
     ],
     links: [
@@ -26,6 +32,12 @@ export const Route = createRootRoute({
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: siteName,
+        href: "/rss.xml",
       },
     ],
   }),
@@ -57,6 +69,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         <main id="conteudo" tabIndex={-1}>
           {children}
         </main>
+        <SiteFooter />
         <Scripts />
       </body>
     </html>

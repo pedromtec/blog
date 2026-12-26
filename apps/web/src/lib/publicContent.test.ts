@@ -28,6 +28,18 @@ describe("loadPublishedPost", () => {
       "Aula didática sobre Big O",
     );
   });
+
+  it("includes series navigation when the post belongs to a series", () => {
+    const { series } = loadPublishedPost("aula-big-o");
+
+    expect(series?.series).toBe("fundamentos-algoritmos");
+    expect(series?.next?.slug).toBe("complexidade-na-pratica");
+    expect(series?.previous).toBeNull();
+  });
+
+  it("omits series navigation for a standalone post", () => {
+    expect(loadPublishedPost("testes-de-mutacao").series).toBeUndefined();
+  });
 });
 
 describe("loadPublishedTag", () => {

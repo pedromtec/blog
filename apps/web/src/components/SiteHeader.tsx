@@ -1,7 +1,6 @@
 import { Link } from "@blog/ui";
+import { youtubeUrl } from "#/lib/site";
 import styles from "./SiteHeader.module.css";
-
-const youtubeUrl = "https://www.youtube.com/@pedrossoares";
 
 export function SiteHeader() {
   return (

@@ -1,13 +1,16 @@
 import { Link, Text } from "@blog/ui";
 import { createFileRoute } from "@tanstack/react-router";
-
-const youtubeUrl = "https://www.youtube.com/@pedrossoares";
-const linkedInUrl = "https://www.linkedin.com/in/pedromsoares";
+import { pageHead } from "#/lib/pageHead";
+import { linkedInUrl, youtubeUrl } from "#/lib/site";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [{ title: "Sobre · Pedro Soares" }],
-  }),
+  head: () =>
+    pageHead({
+      title: "Sobre",
+      description:
+        "Quem escreve o blog, o que o feed cobre, e os links do YouTube e do LinkedIn.",
+      path: "/about",
+    }),
   component: About,
 });
 
