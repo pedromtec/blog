@@ -43,14 +43,27 @@ describe("loadPublishedPost", () => {
 });
 
 describe("loadPublishedTag", () => {
-  it("throws not found for an empty or unknown tag", () => {
+  it("throws not found for an unknown tag", () => {
     expect(threwNotFound(() => loadPublishedTag("nao-existe"))).toBe(true);
   });
 
   it("returns published posts for a known tag", () => {
-    expect(loadPublishedTag("algoritmos").posts.map((post) => post.slug)).toEqual(
+    const { posts, tags } = loadPublishedTag("computacao");
+
+    expect(posts.map((post) => post.slug)).toEqual(
       expect.arrayContaining(["aula-big-o", "complexidade-na-pratica"]),
     );
+    expect(tags).toEqual(["computacao", "engenharia-de-software"]);
+  });
+
+  it("returns an empty list for a known topic without posts", () => {
+    expect(threwNotFound(() => loadPublishedTag("ia"))).toBe(false);
+    expect(loadPublishedTag("ia").posts).toEqual([]);
+    expect(loadPublishedTag("ia").tags).toEqual([
+      "ia",
+      "computacao",
+      "engenharia-de-software",
+    ]);
   });
 });
 
@@ -60,5 +73,12 @@ describe("loadPublishedFeed", () => {
 
     expect(slugs).toContain("aula-big-o");
     expect(slugs).not.toContain("rascunho-privado");
+  });
+
+  it("includes only tags that have a published post", () => {
+    expect(loadPublishedFeed().tags).toEqual([
+      "computacao",
+      "engenharia-de-software",
+    ]);
   });
 });

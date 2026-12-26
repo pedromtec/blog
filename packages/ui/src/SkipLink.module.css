@@ -1,8 +1,9 @@
 .skip {
   position: absolute;
-  left: var(--space-sm, 0.5rem);
+  left: max(var(--space-sm, 0.5rem), env(safe-area-inset-left, 0px));
   top: -5rem;
   z-index: 1;
+  min-height: var(--touch, 2.75rem);
   padding: var(--space-sm, 0.5rem) var(--space-md, 1rem);
   background-color: var(--color-bg, #fff);
   color: var(--color-text, inherit);
@@ -11,7 +12,7 @@
 }
 
 .skip:focus {
-  top: var(--space-sm, 0.5rem);
+  top: max(var(--space-sm, 0.5rem), env(safe-area-inset-top, 0px));
   outline: 2px solid var(--color-accent, currentColor);
   outline-offset: 2px;
 }

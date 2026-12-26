@@ -1,36 +1,34 @@
 import { describe, expect, it } from "vitest";
 import { loadPrerenderParams, prerenderParams } from "./prerender";
+import { topicSlugs } from "./schema";
 import type { PostSummary } from "./types";
 
 function summary(slug: string, tags: string[]): Pick<PostSummary, "slug" | "tags"> {
-  return { slug, tags };
+  return { slug, tags: tags as PostSummary["tags"] };
 }
 
 describe("prerenderParams", () => {
-  it("lists a page for each published slug and unique tag", () => {
+  it("lists a page for each published slug and every topic", () => {
     expect(
       prerenderParams([
-        summary("aula-big-o", ["algoritmos", "complexidade"]),
-        summary("testes-de-mutacao", ["testes"]),
+        summary("aula-big-o", ["computacao"]),
+        summary("testes-de-mutacao", ["engenharia-de-software"]),
         summary("nota-sem-tag", []),
       ]),
     ).toEqual([
       { path: "/posts/aula-big-o" },
       { path: "/posts/testes-de-mutacao" },
       { path: "/posts/nota-sem-tag" },
-      { path: "/tags/algoritmos" },
-      { path: "/tags/complexidade" },
-      { path: "/tags/testes" },
+      ...topicSlugs.map((tag) => ({ path: `/tags/${tag}` })),
     ]);
   });
 
-  it("dedupes tags and sorts them", () => {
+  it("lists every topic even when posts only use a subset", () => {
     expect(
-      prerenderParams([
-        summary("mais-novo", ["zebra", "algoritmos"]),
-        summary("mais-antigo", ["algoritmos"]),
-      ]).filter((page) => page.path.startsWith("/tags/")),
-    ).toEqual([{ path: "/tags/algoritmos" }, { path: "/tags/zebra" }]);
+      prerenderParams([summary("mais-novo", ["computacao"])]).filter((page) =>
+        page.path.startsWith("/tags/"),
+      ),
+    ).toEqual(topicSlugs.map((tag) => ({ path: `/tags/${tag}` })));
   });
 });
 
@@ -44,9 +42,11 @@ describe("loadPrerenderParams", () => {
         "/posts/complexidade-na-pratica",
         "/posts/testes-de-mutacao",
         "/posts/errata-big-o",
-        "/tags/algoritmos",
-        "/tags/complexidade",
-        "/tags/testes",
+        "/tags/frontend",
+        "/tags/system-design",
+        "/tags/ia",
+        "/tags/computacao",
+        "/tags/engenharia-de-software",
       ]),
     );
     expect(paths).not.toContain("/posts/rascunho-privado");

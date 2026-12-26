@@ -13,7 +13,9 @@ description: "Ainda não publicado."
 date: "2026-12-24"
 type: artigo
 series: fundamentos-algoritmos
-draft: true`,
+draft: true
+tags:
+  - ia`,
   "rascunho",
 );
 
@@ -23,7 +25,7 @@ description: "Errata da série."
 date: "2026-12-20"
 type: nota
 tags:
-  - algoritmos`,
+  - computacao`,
   "notas-de-aula",
 );
 
@@ -33,10 +35,8 @@ description: "Por que a notação existe."
 date: "2026-12-21"
 type: video
 tags:
-  - algoritmos
-  - complexidade
-series: fundamentos-algoritmos
-youtube: "xxxxxxxxxxx"`,
+  - computacao
+series: fundamentos-algoritmos`,
   "aula-big-o",
 );
 
@@ -46,7 +46,8 @@ description: "Depois da notação, o código."
 date: "2026-12-22"
 type: artigo
 tags:
-  - algoritmos
+  - computacao
+  - engenharia-de-software
 series: fundamentos-algoritmos`,
   "complexidade-na-pratica",
 );
@@ -57,7 +58,7 @@ description: "Por que cobertura não basta."
 date: "2026-12-23"
 type: artigo
 tags:
-  - testes`,
+  - engenharia-de-software`,
   "testes-de-mutacao",
 );
 
@@ -108,18 +109,28 @@ describe("createCatalog", () => {
 
   it("omits the body from list endpoints", () => {
     expect(catalog.listPublishedPosts()[0]).not.toHaveProperty("body");
-    expect(catalog.listPostsByTag("testes")[0]).not.toHaveProperty("body");
+    expect(catalog.listPostsByTag("engenharia-de-software")[0]).not.toHaveProperty(
+      "body",
+    );
     expect(catalog.getPost("aula-big-o")).toHaveProperty("body");
   });
 
   it("filters published posts by tag", () => {
-    expect(catalog.listPostsByTag("algoritmos").map((entry) => entry.slug)).toEqual(
+    expect(catalog.listPostsByTag("computacao").map((entry) => entry.slug)).toEqual(
       ["complexidade-na-pratica", "aula-big-o", "notas-de-aula"],
     );
-    expect(catalog.listPostsByTag("testes").map((entry) => entry.slug)).toEqual([
-      "testes-de-mutacao",
-    ]);
+    expect(
+      catalog.listPostsByTag("engenharia-de-software").map((entry) => entry.slug),
+    ).toEqual(["testes-de-mutacao", "complexidade-na-pratica"]);
     expect(catalog.listPostsByTag("ausente")).toEqual([]);
+  });
+
+  it("lists unique published tags in sorted order and ignores drafts", () => {
+    expect(catalog.listPublishedTags()).toEqual([
+      "computacao",
+      "engenharia-de-software",
+    ]);
+    expect(createCatalog([]).listPublishedTags()).toEqual([]);
   });
 
   it("builds series navigation with a short index and omits missing neighbors", () => {

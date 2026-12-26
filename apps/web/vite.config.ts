@@ -1,4 +1,4 @@
-import { remarkBlogPlugins } from "@blog/content/mdx";
+import { rehypeBlogPlugins, remarkBlogPlugins } from "@blog/content/mdx";
 import { loadPrerenderParams } from "@blog/content/prerender";
 import { blogContentPlugin } from "@blog/content/vite-plugin";
 import { feedSite } from "./src/lib/site.ts";
@@ -16,6 +16,7 @@ const mdxPlugin = {
     providerImportSource: "@mdx-js/react",
     remarkPlugins: remarkBlogPlugins(),
     rehypePlugins: [
+      ...rehypeBlogPlugins(),
       rehypeSlug,
       rehypeKatex,
       [

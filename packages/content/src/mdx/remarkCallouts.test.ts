@@ -55,6 +55,9 @@ describe("remarkMermaidCaption", () => {
     } as Root;
 
     expect(() => remarkMermaidCaption()(tree)).not.toThrow();
+    expect(tree.children[1]).toMatchObject({
+      data: { hProperties: { dataCaption: "Fluxo do CI." } },
+    });
   });
 
   it("rejects a mermaid fence without a description", () => {

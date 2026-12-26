@@ -1,3 +1,4 @@
+import { topicSlugs } from "./schema.ts";
 import type { PostSummary } from "./types.ts";
 
 export type FeedSite = {
@@ -75,16 +76,13 @@ export function contentSitemapEntries(
   posts: readonly Pick<PostSummary, "slug" | "tags" | "date" | "draft">[],
 ): SitemapEntry[] {
   const visible = published(posts);
-  const tags = [...new Set(visible.flatMap((post) => post.tags))].toSorted(
-    (left, right) => left.localeCompare(right),
-  );
 
   return [
     ...visible.map((post) => ({
       path: `/posts/${post.slug}`,
       lastmod: post.date,
     })),
-    ...tags.map((tag) => ({ path: `/tags/${tag}` })),
+    ...topicSlugs.map((tag) => ({ path: `/tags/${tag}` })),
   ];
 }
 

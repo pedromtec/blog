@@ -19,10 +19,14 @@ describe("CodeBlock", () => {
       </CodeBlock>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Copiar código" }));
+    const button = screen.getByRole("button", { name: "Copiar código" });
+    expect(button).toHaveTextContent("Copiar");
+
+    await user.click(button);
 
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText).toHaveBeenCalledWith("const n = 1;");
+    expect(screen.getByRole("button", { name: "Copiado" })).toBeInTheDocument();
     expect(screen.getByText("Código copiado")).toBeInTheDocument();
   });
 

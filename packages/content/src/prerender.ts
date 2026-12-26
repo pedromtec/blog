@@ -1,4 +1,5 @@
 import { defaultPostsDirectory, loadCatalogFromDirectory } from "./files.ts";
+import { topicSlugs } from "./schema.ts";
 import type { PostSummary } from "./types.ts";
 
 export type PrerenderPage = {
@@ -8,13 +9,9 @@ export type PrerenderPage = {
 export function prerenderParams(
   posts: readonly Pick<PostSummary, "slug" | "tags">[],
 ): PrerenderPage[] {
-  const tags = [...new Set(posts.flatMap((post) => post.tags))].toSorted((left, right) =>
-    left.localeCompare(right),
-  );
-
   return [
     ...posts.map((post) => ({ path: `/posts/${post.slug}` })),
-    ...tags.map((tag) => ({ path: `/tags/${tag}` })),
+    ...topicSlugs.map((tag) => ({ path: `/tags/${tag}` })),
   ];
 }
 

@@ -1,0 +1,11 @@
+.frame {
+  box-sizing: content-box;
+  width: min(var(--measure, 65ch), calc(100% - 2 * var(--gutter, 1rem)));
+  max-width: 100%;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.wide {
+  width: min(var(--shell, 48rem), calc(100% - 2 * var(--gutter, 1rem)));
+}

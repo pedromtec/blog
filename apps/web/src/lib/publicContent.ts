@@ -1,13 +1,27 @@
 import {
   getPost,
   getSeriesNavigation,
+  isTopicSlug,
   listPostsByTag,
   listPublishedPosts,
+  listPublishedTags,
+  topicSlugs,
 } from "@blog/content";
 import { notFound } from "@tanstack/react-router";
 
+function tagsForFilter(current?: string) {
+  const published = listPublishedTags();
+  if (current === undefined || published.includes(current)) {
+    return published;
+  }
+
+  return topicSlugs.filter(
+    (topic) => published.includes(topic) || topic === current,
+  );
+}
+
 export function loadPublishedFeed() {
-  return { posts: listPublishedPosts() };
+  return { posts: listPublishedPosts(), tags: listPublishedTags() };
 }
 
 export function loadPublishedPost(slug: string) {
@@ -20,10 +34,9 @@ export function loadPublishedPost(slug: string) {
 }
 
 export function loadPublishedTag(tag: string) {
-  const posts = listPostsByTag(tag);
-  if (posts.length === 0) {
+  if (!isTopicSlug(tag)) {
     throw notFound();
   }
 
-  return { tag, posts };
+  return { tag, posts: listPostsByTag(tag), tags: tagsForFilter(tag) };
 }

@@ -15,7 +15,7 @@ describe("getPostContent", () => {
       </MdxContent>,
     );
 
-    expect(screen.getByText("Nota")).toBeInTheDocument();
+    expect(screen.getByText("Observação")).toBeInTheDocument();
     expect(
       screen.getByText(/Mutação não substitui o teste que você já escreveu/),
     ).toBeInTheDocument();

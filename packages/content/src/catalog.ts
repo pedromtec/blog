@@ -1,4 +1,5 @@
 import { ContentError } from "./parse.ts";
+import { topicSlugs } from "./schema.ts";
 import type { ContentCatalog, Post, PostSummary, SeriesNavigation } from "./types";
 
 function toSummary(post: Post): PostSummary {
@@ -63,8 +64,13 @@ export function createCatalog(posts: readonly Post[]): ContentCatalog {
 
     listPostsByTag: (tag) =>
       published()
-        .filter((post) => post.tags.includes(tag))
+        .filter((post) => post.tags.some((topic) => topic === tag))
         .map(toSummary),
+
+    listPublishedTags: () =>
+      topicSlugs.filter((topic) =>
+        published().some((post) => post.tags.includes(topic)),
+      ),
 
     getSeriesNavigation: (slug) => {
       const post = bySlug.get(slug);

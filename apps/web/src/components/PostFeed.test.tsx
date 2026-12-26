@@ -9,7 +9,8 @@ const sample: PostSummary = {
   description: "Por que a notação existe.",
   date: "2026-12-21",
   type: "video",
-  tags: ["algoritmos"],
+  tags: ["computacao"],
+  series: "fundamentos-algoritmos",
   draft: false,
 };
 
@@ -27,11 +28,24 @@ describe("PostFeed", () => {
       "href",
       "/posts/aula-big-o",
     );
+    expect(screen.getByRole("link", { name: "Computação" })).toHaveAttribute(
+      "href",
+      "/tags/computacao",
+    );
+    expect(screen.getByRole("link", { name: "Computação" })).toHaveAttribute(
+      "data-topic",
+      "computacao",
+    );
+    expect(screen.getByText("Série: Fundamentos algoritmos")).toBeInTheDocument();
   });
 
   it("says when the feed is empty", () => {
     render(<PostFeed posts={[]} />);
 
-    expect(screen.getByText("Nenhum post publicado.")).toBeInTheDocument();
+    expect(screen.getByText("Ainda não há posts publicados.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Sobre o blog" })).toHaveAttribute(
+      "href",
+      "/about",
+    );
   });
 });

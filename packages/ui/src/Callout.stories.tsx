@@ -28,3 +28,13 @@ export const Dark: Story = {
     theme: "dark",
   },
 };
+
+export const WarningDark: Story = {
+  args: {
+    kind: "warning",
+    children: "Um mutante que sobrevive significa que o teste não protege o comportamento.",
+  },
+  globals: {
+    theme: "dark",
+  },
+};

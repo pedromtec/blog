@@ -7,13 +7,18 @@
 
 body {
   margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
 main {
-  width: min(var(--measure), calc(100% - 2rem));
-  margin: var(--space-lg) auto;
+  flex: 1 0 auto;
   display: grid;
+  align-content: start;
   gap: var(--space-md);
+  padding-block: var(--space-lg);
+  min-width: 0;
 }
 
 main:focus {

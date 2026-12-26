@@ -4,6 +4,7 @@ import {
   getSeriesNavigation,
   listPostsByTag,
   listPublishedPosts,
+  listPublishedTags,
   loadBundledPosts,
   packageName,
 } from "./index";
@@ -32,18 +33,25 @@ describe("default catalog", () => {
     );
   });
 
-  it("returns a video post with a YouTube id", () => {
+  it("returns a video lesson whose text stands without an embed", () => {
     const post = getPost("aula-big-o");
 
     expect(post?.type).toBe("video");
-    expect(post?.youtube).toBe("xxxxxxxxxxx");
+    expect(post?.youtube).toBeUndefined();
     expect(post?.body).toMatch(/notação/);
   });
 
   it("filters sample posts by tag", () => {
-    expect(listPostsByTag("algoritmos").map((post) => post.slug)).toEqual(
+    expect(listPostsByTag("computacao").map((post) => post.slug)).toEqual(
       expect.arrayContaining(["aula-big-o", "complexidade-na-pratica"]),
     );
+  });
+
+  it("lists unique published tags in sorted order", () => {
+    expect(listPublishedTags()).toEqual([
+      "computacao",
+      "engenharia-de-software",
+    ]);
   });
 
   it("navigates the sample series", () => {

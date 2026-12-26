@@ -10,6 +10,6 @@ describe("PostTypeLabel", () => {
   ] as const)("renders the %s type as %s", (type, label) => {
     render(<PostTypeLabel type={type} />);
 
-    expect(screen.getByText(label)).toBeInTheDocument();
+    expect(screen.getByLabelText(`Tipo: ${label}`)).toHaveTextContent(label);
   });
 });

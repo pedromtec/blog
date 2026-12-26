@@ -1,4 +1,7 @@
-import { remarkBlogPlugins } from "./packages/content/src/mdx.ts";
+import {
+  rehypeBlogPlugins,
+  remarkBlogPlugins,
+} from "./packages/content/src/mdx.ts";
 import { blogContentPlugin } from "./packages/content/src/vite-plugin.ts";
 import mdx from "@mdx-js/rollup";
 import rehypeKatex from "rehype-katex";
@@ -12,7 +15,7 @@ export default defineConfig({
       ...mdx({
         providerImportSource: "@mdx-js/react",
         remarkPlugins: remarkBlogPlugins(),
-        rehypePlugins: [rehypeSlug, rehypeKatex],
+        rehypePlugins: [...rehypeBlogPlugins(), rehypeSlug, rehypeKatex],
       }),
     },
     blogContentPlugin(),

@@ -1,6 +1,7 @@
 .text {
   margin: 0;
   max-width: var(--measure, 65ch);
+  overflow-wrap: break-word;
 }
 
 .sm {
@@ -11,7 +12,7 @@
 
 .md {
   font-size: var(--font-size-md, 1.125rem);
-  line-height: 1.65;
+  line-height: var(--line-body, 1.65);
   font-family: var(--font-body, Georgia, serif);
 }
 

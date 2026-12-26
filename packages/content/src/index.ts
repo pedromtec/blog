@@ -13,8 +13,18 @@ export {
   sitemapXml,
 } from "./feeds";
 export type { FeedSite, SitemapEntry } from "./feeds";
-export { frontmatterSchema, postTypeSchema, postTypes } from "./schema";
-export type { PostType } from "./schema";
+export { labelFromSlug, topicLabel } from "./label";
+export {
+  frontmatterSchema,
+  isPlaceholderYouTubeId,
+  isTopicSlug,
+  postTypeSchema,
+  postTypes,
+  topicLabels,
+  topicSlugSchema,
+  topicSlugs,
+} from "./schema";
+export type { PostType, TopicSlug } from "./schema";
 export type {
   ContentCatalog,
   Post,
@@ -23,10 +33,15 @@ export type {
   SeriesNeighbor,
 } from "./types";
 
+let cachedPosts: ReturnType<typeof loadBundledPosts> | undefined;
 let defaultCatalog: ContentCatalog | undefined;
 
 function catalog(): ContentCatalog {
-  defaultCatalog ??= createCatalog(loadBundledPosts());
+  const posts = loadBundledPosts();
+  if (defaultCatalog === undefined || posts !== cachedPosts) {
+    cachedPosts = posts;
+    defaultCatalog = createCatalog(posts);
+  }
   return defaultCatalog;
 }
 
@@ -40,6 +55,10 @@ export function getPost(slug: string) {
 
 export function listPostsByTag(tag: string) {
   return catalog().listPostsByTag(tag);
+}
+
+export function listPublishedTags() {
+  return catalog().listPublishedTags();
 }
 
 export function getSeriesNavigation(slug: string) {
