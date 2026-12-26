@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef } from "react";
+import { cx } from "./cx";
 import styles from "./YouTube.module.css";
 
 export type YouTubeProps = {
@@ -8,7 +9,7 @@ export type YouTubeProps = {
 
 export function YouTube({ id, title, className, ...props }: YouTubeProps) {
   return (
-    <figure className={[styles.embed, className].filter(Boolean).join(" ")}>
+    <figure className={cx(styles.embed, className)}>
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${id}`}
         title={title}

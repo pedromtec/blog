@@ -14,8 +14,9 @@ permissions:
 
 jobs:
   quality:
-    name: Lint, types, tests, and prerender
+    name: Lint, types, tests, prerender, and mutation
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -46,3 +47,6 @@ jobs:
 
       - name: Verify prerendered HTML
         run: pnpm --filter @blog/web verify-prerender
+
+      - name: Stryker
+        run: pnpm mutate

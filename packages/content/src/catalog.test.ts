@@ -178,6 +178,39 @@ series: sozinho`,
     });
   });
 
+  it("orders a series from oldest to newest even when posts arrive newest first", () => {
+    const reversed = createCatalog([article, video]);
+
+    expect(
+      reversed.getSeriesNavigation("aula-big-o")?.posts.map((entry) => entry.slug),
+    ).toEqual(["aula-big-o", "complexidade-na-pratica"]);
+  });
+
+  it("breaks series date ties by slug", () => {
+    const tied = createCatalog([
+      post(
+        `title: "Segundo slug"
+description: "Desempate por slug."
+date: "2026-12-10"
+type: artigo
+series: empate`,
+        "zzz-ultimo",
+      ),
+      post(
+        `title: "Primeiro slug"
+description: "Desempate por slug."
+date: "2026-12-10"
+type: artigo
+series: empate`,
+        "aaa-primeiro",
+      ),
+    ]);
+
+    expect(
+      tied.getSeriesNavigation("zzz-ultimo")?.posts.map((entry) => entry.slug),
+    ).toEqual(["aaa-primeiro", "zzz-ultimo"]);
+  });
+
   it("rejects duplicate slugs", () => {
     expect(() => createCatalog([notes, notes])).toThrow(ContentError);
     expect(() => createCatalog([notes, notes])).toThrow(/Duplicate slug/);

@@ -1,12 +1,17 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Text } from "./Text";
+import styles from "./Text.module.css";
 
 describe("Text", () => {
   it("renders a paragraph by default", () => {
     render(<Text>Olá</Text>);
 
-    expect(screen.getByText("Olá").tagName).toBe("P");
+    const node = screen.getByText("Olá");
+    expect(node.tagName).toBe("P");
+    expect(node.className.split(" ")).toEqual(
+      expect.arrayContaining([styles.text, styles.md, styles.default]),
+    );
   });
 
   it("renders the requested heading", () => {

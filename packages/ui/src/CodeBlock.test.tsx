@@ -25,4 +25,35 @@ describe("CodeBlock", () => {
     expect(writeText).toHaveBeenCalledWith("const n = 1;");
     expect(screen.getByText("Código copiado")).toBeInTheDocument();
   });
+
+  it("does not announce a copy until the button is used", () => {
+    render(
+      <CodeBlock>
+        <code>const n = 1;</code>
+      </CodeBlock>,
+    );
+
+    expect(screen.getByRole("status")).toHaveTextContent("");
+    expect(screen.queryByText("Código copiado")).not.toBeInTheDocument();
+  });
+
+  it("copies nested, numeric, and empty children as plain text", async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn<() => Promise<void>>().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+
+    render(
+      <CodeBlock>
+        {null}
+        {false}
+        {"const n = "}
+        {1}
+        {";"}
+      </CodeBlock>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Copiar código" }));
+
+    expect(writeText).toHaveBeenCalledWith("const n = 1;");
+  });
 });

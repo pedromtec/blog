@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { cx } from "./cx";
 import styles from "./Callout.module.css";
 
 export const calloutLabels = {
@@ -21,7 +22,7 @@ export function Callout({
 }: CalloutProps) {
   return (
     <aside
-      className={[styles.callout, styles[kind], className].filter(Boolean).join(" ")}
+      className={cx(styles.callout, styles[kind], className)}
       {...props}
     >
       <strong className={styles.label}>{calloutLabels[kind]}</strong>

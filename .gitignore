@@ -15,3 +15,5 @@ __unconfig*
 coverage
 storybook-static
 todos.json
+reports
+.stryker-tmp

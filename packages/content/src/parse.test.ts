@@ -27,8 +27,8 @@ describe("parsePost", () => {
       draft: false,
       body: "Corpo em Markdown.",
     });
-    expect(post.series).toBeUndefined();
-    expect(post.youtube).toBeUndefined();
+    expect("series" in post).toBe(false);
+    expect("youtube" in post).toBe(false);
   });
 
   it("defaults tags to an empty list and draft to false", () => {
@@ -117,6 +117,33 @@ youtube: "<iframe src='https://youtube.com/embed/xxxxxxxxxxx'>"`),
     expect(() => parsePost("# Só um título\n", "sem-frontmatter")).toThrow(
       /missing YAML frontmatter/,
     );
+  });
+
+  it("rejects frontmatter that is not a YAML object", () => {
+    expect(() => parsePost("---\nnull\n---\n\nTexto.\n", "yaml-nulo")).toThrow(
+      /must be a YAML object/,
+    );
+    expect(() => parsePost("---\n[]\n---\n\nTexto.\n", "yaml-lista")).toThrow(
+      /must be a YAML object/,
+    );
+    expect(() => parsePost("---\n\"texto\"\n---\n\nTexto.\n", "yaml-texto")).toThrow(
+      /must be a YAML object/,
+    );
+  });
+
+  it("omits nullish optional fields from YAML", () => {
+    const post = parsePost(
+      source(`title: "Nota curta"
+description: "Uma errata."
+date: "2026-12-20"
+type: nota
+series: null
+youtube: null`),
+      "errata-nula",
+    );
+
+    expect("series" in post).toBe(false);
+    expect("youtube" in post).toBe(false);
   });
 
   it("rejects an invalid date", () => {

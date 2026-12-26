@@ -40,6 +40,7 @@ describe("remarkCallouts", () => {
     } as Root;
 
     expect(() => remarkCallouts()(tree)).toThrow(ContentError);
+    expect(() => remarkCallouts()(tree)).toThrow(/:::note or :::warning/);
   });
 });
 
@@ -64,6 +65,15 @@ describe("remarkMermaidCaption", () => {
 
     expect(() => remarkMermaidCaption()(tree)).toThrow(/text description/);
   });
+
+  it("ignores non-mermaid code fences", () => {
+    const tree = {
+      type: "root",
+      children: [{ type: "code", lang: "ts", value: "const n = 1;" }],
+    } as Root;
+
+    expect(() => remarkMermaidCaption()(tree)).not.toThrow();
+  });
 });
 
 describe("remarkImageAlt", () => {
@@ -79,5 +89,45 @@ describe("remarkImageAlt", () => {
     } as Root;
 
     expect(() => remarkImageAlt()(tree)).toThrow(/alt text/);
+  });
+
+  it("rejects images with missing or whitespace-only alt text", () => {
+    const missingAlt = {
+      type: "root",
+      children: [
+        {
+          type: "paragraph",
+          children: [{ type: "image", url: "/chart.png" }],
+        },
+      ],
+    } as Root;
+    const whitespaceAlt = {
+      type: "root",
+      children: [
+        {
+          type: "paragraph",
+          children: [{ type: "image", url: "/chart.png", alt: "   " }],
+        },
+      ],
+    } as Root;
+
+    expect(() => remarkImageAlt()(missingAlt)).toThrow(ContentError);
+    expect(() => remarkImageAlt()(whitespaceAlt)).toThrow(/alt text/);
+  });
+
+  it("accepts images with alt text", () => {
+    const tree = {
+      type: "root",
+      children: [
+        {
+          type: "paragraph",
+          children: [
+            { type: "image", url: "/chart.png", alt: "Gráfico de crescimento" },
+          ],
+        },
+      ],
+    } as Root;
+
+    expect(() => remarkImageAlt()(tree)).not.toThrow();
   });
 });
