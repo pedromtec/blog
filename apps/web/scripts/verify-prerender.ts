@@ -31,6 +31,10 @@ const problems = findPrerenderProblems({
       snippets: ["Aula didática sobre Big O", "A notação Big O descreve"],
     },
     {
+      path: "/posts/testes-de-mutacao",
+      snippets: ["Nota", "Mutação não substitui o teste que você já escreveu"],
+    },
+    {
       path: "/tags/algoritmos",
       snippets: ["algoritmos", "Aula didática sobre Big O"],
     },
