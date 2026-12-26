@@ -1,15 +1,10 @@
-import {
-  defaultPostsDirectory,
-  loadCatalogFromDirectory,
-} from "./files";
+import { createCatalog } from "./catalog";
+import { loadBundledPosts } from "./bundled";
 import type { ContentCatalog } from "./types";
 
 export { createCatalog } from "./catalog";
-export {
-  defaultPostsDirectory,
-  loadCatalogFromDirectory,
-  loadPostsFromDirectory,
-} from "./files";
+export { loadBundledPosts } from "./bundled";
+export { loadPostsFromSources } from "./sources";
 export { ContentError, parsePost } from "./parse";
 export { frontmatterSchema, postTypeSchema, postTypes } from "./schema";
 export type { PostType } from "./schema";
@@ -23,7 +18,7 @@ export type {
 let defaultCatalog: ContentCatalog | undefined;
 
 function catalog(): ContentCatalog {
-  defaultCatalog ??= loadCatalogFromDirectory(defaultPostsDirectory());
+  defaultCatalog ??= createCatalog(loadBundledPosts());
   return defaultCatalog;
 }
 

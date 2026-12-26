@@ -14,3 +14,7 @@ main {
   display: grid;
   gap: var(--space-md);
 }
+
+main:focus {
+  outline: none;
+}

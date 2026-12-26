@@ -1,0 +1,8 @@
+.prose {
+  max-width: var(--measure, 65ch);
+  margin: 0;
+  font-family: var(--font-body, Georgia, serif);
+  font-size: var(--font-size-md, 1.125rem);
+  line-height: 1.65;
+  white-space: pre-wrap;
+}

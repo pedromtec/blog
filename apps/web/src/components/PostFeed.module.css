@@ -1,0 +1,19 @@
+.list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-lg);
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}

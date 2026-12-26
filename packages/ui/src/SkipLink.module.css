@@ -1,0 +1,17 @@
+.skip {
+  position: absolute;
+  left: var(--space-sm, 0.5rem);
+  top: -5rem;
+  z-index: 1;
+  padding: var(--space-sm, 0.5rem) var(--space-md, 1rem);
+  background-color: var(--color-bg, #fff);
+  color: var(--color-text, inherit);
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-size: var(--font-size-sm, 0.95rem);
+}
+
+.skip:focus {
+  top: var(--space-sm, 0.5rem);
+  outline: 2px solid var(--color-accent, currentColor);
+  outline-offset: 2px;
+}

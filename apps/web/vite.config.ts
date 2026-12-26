@@ -4,6 +4,12 @@ import viteReact from "@vitejs/plugin-react";
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
+  ssr: {
+    noExternal: ["@blog/content"],
+  },
+  optimizeDeps: {
+    exclude: ["@blog/content"],
+  },
   plugins: [
     tanstackStart({
       prerender: {

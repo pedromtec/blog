@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@blog/content": "workspace:*",
     "@blog/ui": "workspace:*",
     "@tanstack/react-router": "1.172.1",
     "@tanstack/react-start": "1.170.3",
@@ -20,7 +21,7 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",

@@ -1,3 +1,11 @@
 export const packageName = "@blog/ui";
+export { Link } from "./Link";
+export type { LinkProps } from "./Link";
+export { PostTypeLabel, postTypeLabels } from "./PostTypeLabel";
+export type { PostTypeLabelProps, PostTypeName } from "./PostTypeLabel";
+export { Prose } from "./Prose";
+export type { ProseProps } from "./Prose";
+export { SkipLink } from "./SkipLink";
+export type { SkipLinkProps } from "./SkipLink";
 export { Text } from "./Text";
 export type { TextProps } from "./Text";
